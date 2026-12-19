@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>長樂｜百趣攻略藏經閣 — 一念逍遙完整整理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c1117;
+      --bg-elev: #131b24;
+      --bg-card: #17202b;
+      --bg-card-2: #1d2836;
+      --border: rgba(212, 175, 106, 0.22);
+      --border-strong: rgba(212, 175, 106, 0.48);
+      --text: #e8edf2;
+      --text-muted: #98a6b5;
+      --gold: #e4be74;
+      --gold-soft: rgba(228, 190, 116, 0.14);
+      --jade: #58c9b9;
+      --jade-soft: rgba(88, 201, 185, 0.14);
+      --crimson: #ef6b6b;
+      --crimson-soft: rgba(239, 107, 107, 0.13);
+      --amber: #f5b95b;
+      --amber-soft: rgba(245, 185, 91, 0.14);
+      --violet: #b794f4;
+      --violet-soft: rgba(183, 148, 244, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --sidebar-w: 272px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f2e9;
+      --bg-elev: #fbf8f1;
+      --bg-card: #ffffff;
+      --bg-card-2: #f2ece0;
+      --border: rgba(138, 104, 48, 0.2);
+      --border-strong: rgba(138, 104, 48, 0.45);
+      --text: #222629;
+      --text-muted: #5d6670;
+      --gold: #9d6f22;
+      --gold-soft: rgba(157, 111, 34, 0.11);
+      --jade: #1b8a7b;
+      --jade-soft: rgba(27, 138, 123, 0.11);
+      --crimson: #c63838;
+      --crimson-soft: rgba(198, 56, 56, 0.1);
+      --amber: #b86f09;
+      --amber-soft: rgba(184, 111, 9, 0.11);
+      --violet: #6b46c1;
+      --violet-soft: rgba(107, 70, 193, 0.1);
+      --shadow: 0 8px 24px rgba(55, 42, 20, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+    }
+
+    a { color: var(--jade); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 20px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 24px;
+    }
+    .nav-group {
+      margin-bottom: 14px;
+    }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding: 6px 10px 4px;
+      text-transform: uppercase;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover {
+      background: var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-link.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .nav-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-card-2);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 11px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 36px 9px 36px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 14px;
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      display: none;
+    }
+    .search-clear.show { display: block; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+      color: var(--gold);
+    }
+
+    /* Content container */
+    .content {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(228, 190, 116, 0.16), transparent 45%),
+        radial-gradient(circle at 12% 90%, rgba(88, 201, 185, 0.13), transparent 45%),
+        var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 28px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero h2 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .stat-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px;
+    }
+    .stat-pill .num {
+      font-family: "Noto Serif TC", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-pill .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Category Header */
+    .cat-header {
+      margin: 38px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-header h2 {
+      margin: 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 22px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cat-header span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Guide Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 19px;
+      color: var(--text);
+    }
+    .card-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .chip-gold { background: var(--gold-soft); color: var(--gold); border-color: var(--border-strong); }
+    .chip-jade { background: var(--jade-soft); color: var(--jade); border-color: transparent; }
+    .chip-crimson { background: var(--crimson-soft); color: var(--crimson); border-color: transparent; }
+    .chip-violet { background: var(--violet-soft); color: var(--violet); border-color: transparent; }
+
+    h4 {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      color: var(--gold);
+    }
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 5px; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 11px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 13.8px;
+      border-left: 3.5px solid var(--gold);
+      background: var(--gold-soft);
+    }
+    .callout.warn {
+      border-left-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+    .callout.tip {
+      border-left-color: var(--jade);
+      background: var(--jade-soft);
+    }
+    .callout strong { color: var(--text); }
+
+    /* Flow chain */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    .flow-node {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .flow-node.hi {
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+      color: var(--gold);
+    }
+    .flow-arrow {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-card-2);
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .stars { color: var(--amber); letter-spacing: 1px; white-space: nowrap; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+      color: var(--gold);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Redeem Code Grid */
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .code-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .code-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .code-str {
+      font-family: "Noto Serif TC", serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .copy-btn {
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .copy-btn:hover { border-color: var(--gold); }
+    .code-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Two-column grid inside cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .mini-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .mini-box h5 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    /* Image Gallery */
+    .img-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .img-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .img-item img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-elev);
+    }
+    .img-caption {
+      padding: 6px 9px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .img-expired {
+      padding: 20px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Gongfa list */
+    .gongfa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gongfa-tier {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 13px;
+    }
+    .gongfa-tier .tier-label {
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .gongfa-pri {
+      color: var(--jade);
+      font-weight: 700;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Search no results */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Backdrop for mobile sidebar */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 35;
+    }
+    .backdrop.open { display: block; }
+
+    mark {
+      background: rgba(228, 190, 116, 0.35);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-btn { display: inline-flex; }
+      .content { padding: 18px 14px 64px; }
+      .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-badge">長樂｜Changle · 陸・百趣</span>
+        <h1>百趣攻略藏經閣</h1>
+        <p>一念逍遙全分類攻略彙整</p>
+      </div>
+      <nav class="nav-scroll" id="nav">
+        <div class="nav-group">
+          <div class="nav-group-title">速查與活動</div>
+          <a class="nav-link active" href="#tools">常用工具與密令 <span class="nav-tag">速查</span></a>
+          <a class="nav-link" href="#monthly">月活動更新計劃 <span class="nav-tag">月活</span></a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">通用攻略</div>
+          <a class="nav-link" href="#ascension">飛升懶人包</a>
+          <a class="nav-link" href="#core-guide">修仙養成主要總覽</a>
+          <a class="nav-link" href="#gongfa">功法修煉順序</a>
+          <a class="nav-link" href="#combat-power">實戰與虛戰分辨</a>
+          <a class="nav-link" href="#bloodline">血脈練化與妖界降臨</a>
+          <a class="nav-link" href="#wanyao">萬妖果使用指南</a>
+          <a class="nav-link" href="#pets">靈寵養成與推薦</a>
+          <a class="nav-link" href="#natal-artifact">本命法寶鑄寶評價</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">境界專區</div>
+          <a class="nav-link" href="#heti-refine">返虛 · 合體精進 <span class="nav-tag">三路線</span></a>
+          <a class="nav-link" href="#xianling">返虛 · 仙靈與PVP評級</a>
+          <a class="nav-link" href="#xianyou">返虛 · 仙友培養</a>
+          <a class="nav-link" href="#five-elements">返虛 · 五行法則</a>
+          <a class="nav-link" href="#qicai">合體 · 七彩靈韻</a>
+          <a class="nav-link" href="#yinghuo">合體 · 熒惑守心</a>
+          <a class="nav-link" href="#tianyuan">大乘 · 萬界天淵</a>
+          <a class="nav-link" href="#domain">大乘 · 領域與避坑</a>
+          <a class="nav-link" href="#neidan">大乘 · 靈獸內丹</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">週活動與問答</div>
+          <a class="nav-link" href="#kunlun">崑崙古寶與氪金檔位</a>
+          <a class="nav-link" href="#weekly-charts">摘星樓 / 探寶 / 獸潮</a>
+          <a class="nav-link" href="#qa">攻略問答精選</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="開啟目錄">☰ 目錄</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="搜尋攻略關鍵字（例：萬妖、雷震子、紫炎獅、崑崙、密令…）" />
+          <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-gold" href="https://shenshan.netlify.app/" target="_blank" rel="noopener">🧮 修為計算器</a>
+          <button class="btn" id="themeBtn">☀️ 切換日間</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Hero -->
+        <section class="hero">
+          <div class="hero-eyebrow">長樂｜CHANGLE DISCORD · 陸・百趣｜OTHERS</div>
+          <h2>《一念逍遙》百趣攻略全書</h2>
+          <p>收錄伺服器「陸・百趣」內所有頻道精華：通用養成、返虛／合體／大乘各境界專區、週活動與崑崙檔位、月活更新計劃、密令速查與問答共識。支援即時關鍵字過濾與密令一鍵複製。</p>
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="num">22 篇</span><span class="lbl">核心攻略帖整理</span></div>
+            <div class="stat-pill"><span class="num">7 大區</span><span class="lbl">境界與活動分類</span></div>
+            <div class="stat-pill"><span class="num">一鍵複製</span><span class="lbl">近期密令與工具連結</span></div>
+            <div class="stat-pill"><span class="num">2026/12</span><span class="lbl">整理自長樂伺服器</span></div>
+          </div>
+        </section>
+
+        <div class="empty-state" id="emptyState">
+          找不到符合「<span id="emptyQuery"></span>」的攻略卡片，請嘗試其他關鍵字。
+        </div>
+
+        <!-- ==================== 速查與活動 ==================== -->
+        <div class="cat-header" data-cat="速查與活動">
+          <h2>⚡ 速查工具、密令與月活動</h2>
+          <span>#密令 · #月活動 · #通用（計算器）</span>
+        </div>
+
+        <article class="card" id="tools" data-search="密令 兌換碼 神奇修為計算器 神山天機閣 白鶴凌青霄 神獅VIP 丹楓染山河 星河入夢來 春水照雲天">
+          <div class="card-head">
+            <h3 class="card-title">常用工具與近期密令</h3>
+            <div class="card-meta">
+              <span class="chip chip-gold">點擊即可複製</span>
+              <span class="chip">#密令</span>
+            </div>
+          </div>
+          <div class="callout tip">
+            <strong>🧮 神奇修為計算器（神山天機閣）：</strong>由萬仙大佬手搓的 Q 版神山計算器 →
+            <a href="https://shenshan.netlify.app/" target="_blank" rel="noopener">https://shenshan.netlify.app/</a>
+          </div>
+          <div class="code-grid">
+            <div class="code-card">
+              <div class="code-top"><span class="code-str">春水照雲天</span><button class="copy-btn" data-copy="春水照雲天">複製</button></div>
+              <div class="code-desc">機緣 x100、功法點 x50（12/11 ~ 12/18）</div>
+            </div>
+            <div class="code-card">
+              <div class="code-top"><span class="code-str">星河入夢來</span><button class="copy-btn" data-copy="星河入夢來">複製</button></div>
+              <div class="code-desc">機緣 x100、功法點 x50（12/04 ~ 12/11）</div>
+            </div>
+            <div class="code-card">
+              <div class="code-top"><span class="code-str">神獅VIP</span><button class="copy-btn" data-copy="神獅VIP">複製</button></div>
+              <div class="code-desc">2026 年 12 月 VIP 密令（11/28 發布）</div>
+            </div>
+            <div class="code-card">
+              <div class="code-top"><span class="code-str">白鶴凌青霄</span><button class="copy-btn" data-copy="白鶴凌青霄">複製</button></div>
+              <div class="code-desc">2026/11/26 密令</div>
+            </div>
+            <div class="code-card">
+              <div class="code-top"><span class="code-str">丹楓染山河</span><button class="copy-btn" data-copy="丹楓染山河">複製</button></div>
+              <div class="code-desc">機緣 100、流雲玉簡 20（11/20 ~ 11/27）</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="monthly" data-search="月活動 更新計劃 10月 11月 12月 元旦 本命月活 氪金表 五載共聚VIP 祈天VIP 神獅VIP">
+          <div class="card-head">
+            <h3 class="card-title">月活動更新計劃與前瞻</h3>
+            <div class="card-meta"><span class="chip">#月活動</span></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>月份</th><th>VIP 密令</th><th>備註 / 連結</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>2026 年 12 月更新計劃</strong></td>
+                  <td><code>神獅VIP</code></td>
+                  <td><a href="https://docs.google.com/document/d/1NrX3PKudltXpS9qc4652el7WHOaGGfpE_r0N7F-T9Ck/edit?usp=sharing" target="_blank" rel="noopener">📄 開啟 Google Docs 文件</a></td>
+                </tr>
+                <tr>
+                  <td><strong>2026 年 11 月更新計劃</strong></td>
+                  <td><code>祈天VIP</code>（已過期 12/1）</td>
+                  <td><a href="https://docs.google.com/document/d/1yEHoB-v65nHSt-chNGPy8cxKWxfWBzXC3ItMOtWHta8/edit?usp=sharing" target="_blank" rel="noopener">📄 開啟 Google Docs 文件</a></td>
+                </tr>
+                <tr>
+                  <td><strong>2026 年 10 月更新計劃</strong></td>
+                  <td><code>五載共聚VIP</code>（已過期 11/1）</td>
+                  <td><a href="https://docs.google.com/document/d/1mW-QtcMGY9PeLv2-F68rOeYRUl0iQPQIo7rBS9yaYmE/edit?usp=sharing" target="_blank" rel="noopener">📄 開啟 Google Docs 文件</a></td>
+                </tr>
+                <tr>
+                  <td><strong>元旦本命月活前瞻</strong></td>
+                  <td>—</td>
+                  <td><a href="https://v.douyin.com/nznXiyJTG5M/" target="_blank" rel="noopener">🎬 抖音前瞻（一念逍遥-桃酥甜糕）</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="img-gallery">
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1541746423177936937/1583369247755739236/IMG_0710.png?ex=6b277486&is=6b262306&hm=07521e36ab3f5ea2131450f9627ede3f0cd5f6f3f45e5e411d08618cc60a6e3d&">
+              <img src="https://cdn.discordapp.com/attachments/1541746423177936937/1583369247755739236/IMG_0710.png?ex=6b277486&is=6b262306&hm=07521e36ab3f5ea2131450f9627ede3f0cd5f6f3f45e5e411d08618cc60a6e3d&" alt="12月中旬本命活動氪金表" loading="lazy" />
+              <div class="img-caption">12 月中旬本命活動氪金表</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== 通用攻略 ==================== -->
+        <div class="cat-header" data-cat="通用攻略">
+          <h2>📜 通用攻略（#通用）</h2>
+          <span>飛升 · 養成總覽 · 功法 · 戰力 · 血脈 · 萬妖 · 靈寵 · 本命</span>
+        </div>
+
+        <article class="card" id="ascension" data-search="飛升 化神 靈界 返虛 仙風道骨 聚靈玉壁 離陽靈玉 困魔境 藥園">
+          <div class="card-head">
+            <h3 class="card-title">飛升全攻略懶人包</h3>
+            <div class="card-meta"><span class="chip">by 𝐄𝐥𝐲𝐬𝐢𝐚𝐧</span><span class="chip chip-jade">人界 → 靈界</span></div>
+          </div>
+          <ol>
+            <li><strong>飛升條件：</strong>修為達<strong>化神後期 80% 以上</strong>即可直接飛升；大成或完美者無需等待直接飛升。</li>
+            <li><strong>當週準備：</strong>福緣每週任務做完<strong>請勿領取</strong>；萬妖寶令與萬妖果留存至飛升前全部吃完。</li>
+            <li><strong>飛升當日 10 點前：</strong>
+              <ul>
+                <li>每日任務做完不領取、每日特惠不領取。</li>
+                <li>不進入觀影閣、不使用任何至寶、市集買完不手動刷新。</li>
+                <li>神劍商店鑄器值消耗至 <strong>2000 以下</strong>。</li>
+                <li>吃丹與吐納次數全部用完，丹藥材料煉完且福袋開完。</li>
+              </ul>
+            </li>
+            <li><strong>飛升當日 10 點後：</strong>
+              <ul>
+                <li>點擊秘境地圖 → 飛升之路 → 進入靈界點擊飛升。</li>
+                <li>飛升後立即突破返虛，神通<strong>「仙風道骨」</strong>務必直接升滿。</li>
+                <li>至寶藏閣消耗積攢道具，裝備以最快速度替換為<strong>返虛藍裝</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>靈界初期重點：</strong>
+              <ul>
+                <li><strong>功法古寶：</strong>優先提升加修為的新功法；古寶<strong>「聚靈玉壁」</strong>與<strong>「離陽靈玉」</strong>注靈升滿。</li>
+                <li><strong>困魔境：</strong>每日盡量爬滿次數，務必<strong>先爬塔再使用免費閉關</strong>。</li>
+                <li><strong>藥園擴建：</strong>盡量擴建為後續道法果做準備，開墾建議<strong>三塊田為一組開 L 型</strong>。</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+
+        <article class="card" id="core-guide" data-search="主要 養成 資源 藥田 化靈台 仙友 白鶴 姜子牙 饕餮 古寶 升星 注靈 裝備 器紋 宗門事務令 懸賞令">
+          <div class="card-head">
+            <h3 class="card-title">修仙養成全攻略懶人包（主要總覽）</h3>
+            <div class="card-meta"><span class="chip">by 𝐄𝐥𝐲𝐬𝐢𝐚𝐧</span><span class="chip chip-gold">必看總綱</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h5>📦 資源、天機石與藥田</h5>
+              <ul>
+                <li>大境界後期開始存乾坤／上古／靈獸寶箱。</li>
+                <li>天機石每日必買<strong>天地真言</strong>（後期加買心魔石）；離陽／聚靈玉壁未滿 5 星必買；存款 &gt; 10,000 買未合成古寶。</li>
+                <li>藥田種子 &gt; 50 紫色收成；&lt; 50 僅金色收成。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>🔥 化靈台與突破</h5>
+              <ul>
+                <li>優先級：<strong>品質 &gt; 修為 &gt; 靈涌</strong>（高品等前三滿再升）。</li>
+                <li>萬妖果於突破大境界前再一口氣吃完。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>🤝 仙友培養</h5>
+              <ul>
+                <li>丹藥增幅 &gt; 獲得古寶。</li>
+                <li>升級順序：<strong>白鶴 21 級 → 姜子牙 116 級 → 饕餮 → 白鶴圓滿</strong>，之後存道具等下隻丹藥仙友。</li>
+                <li>詞條：<strong>丹藥 &gt; 吐納 &gt; 古寶 &gt; 增減傷</strong>。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>📖 功法研習優先與上限</h5>
+              <ul>
+                <li>優先：<strong>洞府靈氣 = 丹藥 &gt; 純法則 &gt; 純吐納 &gt; 神通增減 &gt; 其他增減</strong>。</li>
+                <li>上限參考：洞府靈氣圓滿 69%、丹藥次數 +6、丹藥效果 +28%。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>🏺 古寶升星與注靈</h5>
+              <ul>
+                <li><strong>升星優先：</strong>主修破防+主修格擋 → 主修格擋+副修格擋 → 主修破防+副修破防 → 副修破防+主修格擋。</li>
+                <li>階段一全升 3 星，階段二覺醒套裝。</li>
+                <li><strong>注靈：</strong>主修攻擊 &gt; 真元 &gt; 氣血（階段一：金+7/紫+5/藍+3；階段二：金+9/紫+7/藍+5）。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>⚔️ 法則、裝備與事務令</h5>
+              <ul>
+                <li>法則倍率依序 250 → 350 → 450（領悟速度 ×2）。</li>
+                <li>裝備祭練 9 件共鳴每 5 級一輪；器紋分兩組共鳴（武器/衣服/飾品一組，6 法寶一組）。</li>
+                <li><strong>宗門事務令</strong>（日+5, 上限25）＆<strong>懸賞令</strong>（日+3, 上限15）：未滿僅解金紫；存滿後每日解到剩 20（懸賞至少解 3 個）。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="gongfa" data-search="功法 幻幻子 蓮笙吾夢 長生訣 三花聚頂 五氣朝元 乾陽訣 天罡培元功 混元一氣訣 凝神術 九轉金丹功 天衍術 九幽訣 陰冥訣 百花春日訣 易筋洗髓經 五色神光決 靜守谷神術 羽化飛仙術">
+          <div class="card-head">
+            <h3 class="card-title">功法修煉順序與點法</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 幻幻子 / 蓮笙吾夢</span></div>
+          </div>
+          <div class="callout tip">
+            <strong>總原則：</strong>優先修煉高階功法再補低階功法；大原則 <strong>修為 &gt; 丹藥效果 &ge; 吐納次數</strong>。除非功法禮包含限時都全買，否則<strong>不要點到圓滿</strong>。<br/>
+            <strong>優先級：</strong>洞府靈氣 &gt; 法則 &gt; 仙魔增減 &gt; 仙魔寶增減 &ge; 神通加減 &ge; 法寶增減。<br/>
+            <strong>後續補點：</strong>法則效率想追挑 2~3 屬性衝到 40 即可；靈氣、丹藥、吐納補完後，先回頭拿完 9 階以下增減（需控制可拿定身機率），再從 11~17 階挑純增減學，最後往 24 階點。
+          </div>
+          <h4>一至十階重點清單（青色粗體為優先修煉）</h4>
+          <div class="gongfa-grid">
+            <div class="gongfa-tier"><span class="tier-label">一階</span><span class="gongfa-pri">長生訣 (圓滿)</span></div>
+            <div class="gongfa-tier"><span class="tier-label">二階</span><span class="gongfa-pri">三花聚頂 (圓滿)</span>、<span class="gongfa-pri">五氣朝元 (圓滿)</span></div>
+            <div class="gongfa-tier"><span class="tier-label">三階</span><span class="gongfa-pri">乾陽訣 (圓滿)</span>、<span class="gongfa-pri">天罡培元功 (圓滿)</span>、<span class="gongfa-pri">混元一氣訣 (圓滿)</span></div>
+            <div class="gongfa-tier"><span class="tier-label">四階</span><span class="gongfa-pri">凝神術 (三層)</span>、<span class="gongfa-pri">九轉金丹功 (六層)</span>、吸星大法 (領悟)、<span class="gongfa-pri">天衍術 (六層)</span></div>
+            <div class="gongfa-tier"><span class="tier-label">五階</span>化血神功 (六層)、太陰經 (三層)、赤陽經 (三層)、<span class="gongfa-pri">九幽訣 (六層)</span></div>
+            <div class="gongfa-tier"><span class="tier-label">六階</span>青雲劍訣 (九層)、天焱訣 (九層)、獅吼功 (三層)、<span class="gongfa-pri">陰冥訣 (九層)</span>、攀雲乘龍術 (六層)</div>
+            <div class="gongfa-tier"><span class="tier-label">七階</span><span class="gongfa-pri">百花春日訣 (九層)</span>、<span class="gongfa-pri">易筋洗髓經 (九層)</span>、大力金剛訣 (領悟)、大首陽真經 (九層)</div>
+            <div class="gongfa-tier"><span class="tier-label">八階</span>太清道法 (十二層)、聽月須彌功 (十二層)、龍象般若功 (三層)、九鼎煉神訣 (三層)、星元祕法 (十二層)、紫霄真經 (三層)、<span class="gongfa-pri">五色神光決 (十二層)</span></div>
+            <div class="gongfa-tier"><span class="tier-label">九階</span>法天象地 (十二層)、<span class="gongfa-pri">靜守谷神術 (十二層)</span>、無欲無情訣 (十二層)、摧金斷玉功 (領悟)、七星劍訣 (三層)、玉清仙訣 (九層)</div>
+            <div class="gongfa-tier"><span class="tier-label">十階</span><span class="gongfa-pri">羽化飛仙術 (十二層)</span></div>
+          </div>
+          <div class="img-gallery">
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1541509138792583240/1541509139346235605/image.png?ex=6b277082&is=6b261f02&hm=eb8a25a1527ec38ca446bbaea55f7adb3b4f420adc9743bea4fa3f37ce8d620d&">
+              <img src="https://cdn.discordapp.com/attachments/1541509138792583240/1541509139346235605/image.png?ex=6b277082&is=6b261f02&hm=eb8a25a1527ec38ca446bbaea55f7adb3b4f420adc9743bea4fa3f37ce8d620d&" alt="功法附圖1" loading="lazy" />
+              <div class="img-caption">功法附圖 1</div>
+            </div>
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1541509138792583240/1541509139849543850/image.png?ex=6b277082&is=6b261f02&hm=f79ab3ee481e603ab3110eb5b978d3d9f7dcd6c8ccfd439e22e4cd12c960521b&">
+              <img src="https://cdn.discordapp.com/attachments/1541509138792583240/1541509139849543850/image.png?ex=6b277082&is=6b261f02&hm=f79ab3ee481e603ab3110eb5b978d3d9f7dcd6c8ccfd439e22e4cd12c960521b&" alt="功法附圖2" loading="lazy" />
+              <div class="img-caption">功法附圖 2</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="combat-power" data-search="實戰 虛戰 課金 仙友 輪回 功法 裝備 古寶 仙魔 神通 本命 領域 靈獸 法則 星痕 秘藥">
+          <div class="card-head">
+            <h3 class="card-title">實戰與虛戰分辨</h3>
+            <div class="card-meta"><span class="chip">by 冰點</span><span class="chip chip-gold">課金優先看實戰</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h5>⚔️ 實戰相關（優先投入）</h5>
+              <p>仙友等級、輪回出身等級、功法（各種增減，非圓滿）、裝備相關（共鳴、祭煉、精煉等）、特殊古寶（套裝古寶、會倍、格擋、增減古寶）、仙魔等級（決定仙魔增減）。</p>
+            </div>
+            <div class="mini-box">
+              <h5>💨 虛戰相關</h5>
+              <p>神通、本命、領域、一般古寶（特殊古寶除外）、靈獸（PVP 是虛戰，PVE 是實戰）。</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>可虛可實：</strong>功法（圓滿）、法則、星痕、屬性秘藥。建議想課金時優先考慮<strong>實戰</strong>部分！
+          </div>
+        </article>
+
+        <article class="card" id="bloodline" data-search="血脈練化 妖界降臨 真龍 巨猿 天鳳 鯤鵬 騰蛇 玄武 雷鵬 孔雀 妖王 征伐妖王 妖界爭鋒">
+          <div class="card-head">
+            <h3 class="card-title">血脈練化評價 ＋ 妖界降臨懶人包</h3>
+            <div class="card-meta"><span class="chip">by 冰點 & 夜蓮</span><span class="chip chip-violet">靈界妖界</span></div>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:0;">場景定義：單對單（切磋、跨界論道）、多對多（八荒、造化演武）、秘境（掛機、妖獸追獵）。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>血脈</th><th>單對單</th><th>多對多</th><th>秘境</th><th>核心評析</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>真龍族</strong></td><td class="stars">★★★★☆</td><td class="stars">★★★★★</td><td class="stars">★★★★★</td><td>多目標多段傷害清靈獸優秀，團戰高戰清低戰佳。</td></tr>
+                <tr><td><strong>雷鵬族</strong></td><td class="stars">★★★★★</td><td class="stars">★★★★★</td><td class="stars">★★★★☆</td><td>迴避傷害潛力巨大，團戰觸發更容易。</td></tr>
+                <tr><td><strong>鯤鵬族</strong></td><td class="stars">★★★★★</td><td class="stars">★★★★☆</td><td class="stars">☆☆☆☆☆</td><td>必中單控與免疫、坦度提升；適合低戰牽制高戰，不推薦高戰裝配。</td></tr>
+                <tr><td><strong>巨猿族</strong></td><td class="stars">★★★★★</td><td class="stars">★★★☆☆</td><td class="stars">★★☆☆☆</td><td>高額傷害＋金色部件多段控制；團戰施放過長易被圍毆。</td></tr>
+                <tr><td><strong>騰蛇族</strong></td><td class="stars">★★★☆☆</td><td class="stars">★★★☆☆</td><td class="stars">★★★☆☆</td><td>傷害與混亂不穩定、易被淨化打斷，駕馭難度較高。</td></tr>
+                <tr><td><strong>玄武族</strong></td><td class="stars">★★★☆☆</td><td class="stars">★☆☆☆☆</td><td class="stars">☆☆☆☆☆</td><td>護盾量不高，空窗期勉強堪用，團戰用處不大。</td></tr>
+                <tr><td><strong>孔雀族</strong></td><td class="stars">★★★☆☆</td><td class="stars">★☆☆☆☆</td><td class="stars">★☆☆☆☆</td><td>聚氣時間久、期間不能放技能易被打斷，收益不穩定。</td></tr>
+                <tr><td><strong>天鳳族</strong></td><td class="stars">★★☆☆☆</td><td class="stars">★☆☆☆☆</td><td class="stars">☆☆☆☆☆</td><td>僅迴避一次傷害，無法預測觸發易卡軸，整體不實用。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>🌀 妖界降臨懶人包（28 天週目賽季活動）</h4>
+          <ul>
+            <li><strong>妖王挑戰低戰求穩順序：</strong><code>真龍 → 鯤鵬 → 巨猿 → 孔雀 → 雷鵬 → 騰蛇 → 天鳳 → 玄武</code>（或先打想上陣的）。</li>
+            <li><strong>上陣推薦：</strong>PVE 推<strong>真龍</strong>、<strong>雷鵬</strong>（至少三階）；PVP 無想法推減傷<strong>鯤鵬</strong> ＋ 小楊戩<strong>雷鵬</strong>。</li>
+            <li><strong>活動排程：</strong>征伐妖王每週二、四 <strong>08:00 手動報名</strong>，當晚 <strong>20:40 自動進場</strong>；妖界爭鋒為週日 <strong>20:40（八荒前）手動進場</strong>（需參加過征伐）。</li>
+            <li><strong>注意事項：</strong>掛跨界需「回歸」才會累計掛機時長與刷怪數；妖王最多上陣三隻，請挑三隻優先升滿，切勿平均升！</li>
+          </ul>
+        </article>
+
+        <article class="card" id="wanyao" data-search="萬妖 萬妖果 化靈台 紅台 50% 突破">
+          <div class="card-head">
+            <h3 class="card-title">萬妖果核心使用指南</h3>
+            <div class="card-meta"><span class="chip">by 𝐄𝐥𝐲𝐬𝐢𝐚𝐧</span><span class="chip chip-crimson">必看避坑</span></div>
+          </div>
+          <div class="callout warn">
+            <strong>⚠️ 50% 永久懲罰機制：</strong>位面開啟下一個大境界前若未吃完萬妖果，加成效果直接減少 50%！（例：開啟返虛前沒吃完人界萬妖果，進入後補吃將永久損失一半收益。）
+          </div>
+          <div class="flow">
+            <span class="flow-node">化靈台拉滿（紅台且修為/品質/靈涌滿，高品可略）</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node hi">突破前一口氣吃光萬妖果</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node">突破大境界</span>
+          </div>
+          <div class="img-gallery">
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1537457740782501899/1537458135273308331/Screenshot_20260402_182334-1.jpg?ex=6b273438&is=6b25e2b8&hm=a09cd0d537871eb8dadae38c5c486788e8be4a3760ed002d5b7637b067de4630&"><img src="https://cdn.discordapp.com/attachments/1537457740782501899/1537458135273308331/Screenshot_20260402_182334-1.jpg?ex=6b273438&is=6b25e2b8&hm=a09cd0d537871eb8dadae38c5c486788e8be4a3760ed002d5b7637b067de4630&" alt="萬妖圖1" loading="lazy" /><div class="img-caption">萬妖說明圖 1</div></div>
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1537457740782501899/1537458136158437376/image.png?ex=6b273438&is=6b25e2b8&hm=74ba516bf65b4552821f22375ffa377dfc834a4a6fadf8f41d641fdf55b6c8b4&"><img src="https://cdn.discordapp.com/attachments/1537457740782501899/1537458136158437376/image.png?ex=6b273438&is=6b25e2b8&hm=74ba516bf65b4552821f22375ffa377dfc834a4a6fadf8f41d641fdf55b6c8b4&" alt="萬妖圖2" loading="lazy" /><div class="img-caption">萬妖說明圖 2</div></div>
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1537457740782501899/1537458136418361474/image.png?ex=6b273438&is=6b25e2b8&hm=219810eb007702c5ab15d279270869e6d70a4bda9a658fe1a271c136be5903f9&"><img src="https://cdn.discordapp.com/attachments/1537457740782501899/1537458136418361474/image.png?ex=6b273438&is=6b25e2b8&hm=219810eb007702c5ab15d279270869e6d70a4bda9a658fe1a271c136be5903f9&" alt="萬妖圖3" loading="lazy" /><div class="img-caption">萬妖說明圖 3</div></div>
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1537457740782501899/1537458136737382520/image.png?ex=6b273438&is=6b25e2b8&hm=1aebe01cf9f62134888444c1336099ad228372fcf1c35599c206b49c75e84058&"><img src="https://cdn.discordapp.com/attachments/1537457740782501899/1537458136737382520/image.png?ex=6b273438&is=6b25e2b8&hm=1aebe01cf9f62134888444c1336099ad228372fcf1c35599c206b49c75e84058&" alt="萬妖圖4" loading="lazy" /><div class="img-caption">萬妖說明圖 4</div></div>
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1537457740782501899/1537458137161015377/image.png?ex=6b273438&is=6b25e2b8&hm=fe273adac41dc40f6c7ab23de2ee2af7081fe0e6976f661d397180114a34f2c&"><img src="https://cdn.discordapp.com/attachments/1537457740782501899/1537458137161015377/image.png?ex=6b273438&is=6b25e2b8&hm=fe273adac41dc40f6c7ab23de2ee2af7081fe0e6976f661d397180114a34f2c&" alt="萬妖圖5" loading="lazy" /><div class="img-caption">萬妖說明圖 5</div></div>
+          </div>
+        </article>
+
+        <article class="card" id="pets" data-search="靈寵 靈獸 紫炎獅 玉瞳狐 玄靈龜 幽冥蛟 靈兔 觀星 羽玄蛇 九色鹿 伴妖草 血脈 化形">
+          <div class="card-head">
+            <h3 class="card-title">靈寵養成與實戰推薦</h3>
+            <div class="card-meta"><span class="chip">by 𝐄𝐥𝐲𝐬𝐢𝐚𝐧 / 偉大的夜 釣魚佬</span></div>
+          </div>
+          <h4>一、基礎養成</h4>
+          <ul>
+            <li><strong>修為：</strong>天機閣買靈獸花、坊市買妖丹煉丹；藍以上人吃、綠白餵靈獸。</li>
+            <li><strong>血脈：</strong>優先升滿血脈再點化形；橙色 +5 須化形一階才能突破紅色血脈（約需 15,000 靈獸蛋）；缺精魄／本體靠煉化多餘靈獸。</li>
+            <li><strong>技能與資質：</strong>前期坊市見<strong>「伴妖草」</strong>必買；中低課不用天機閣買資質丹，靠煉化到靈獸仙師處兌換刷新初始資質即可。</li>
+          </ul>
+          <h4>二、強度分析與推薦順序</h4>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h5>🦁 主流靈寵定位</h5>
+              <ul>
+                <li><strong>紫炎獅：</strong>全能首選，PVE/神獸排名提升明顯，本體好拿，糾結就無腦選獅子。</li>
+                <li><strong>靈兔·觀星：</strong>法修 PVP 新首選（無視攻擊＋致盲）。</li>
+                <li><strong>玉瞳狐：</strong>偏 PVP，後期抗性高加上兔子出世，地位下降。</li>
+                <li><strong>玄靈龜：</strong>極致肉盾克制體修，輸出乏力。</li>
+                <li><strong>幽冥蛟：</strong>不推薦（脆、群攻低、火精魄極難養）。</li>
+                <li><strong>羽玄蛇 / 九色鹿：</strong>氪佬專屬，平民抽到先留不煉化。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>🏆 推薦順序</h5>
+              <ul>
+                <li><strong>法修 PVP：</strong>兔子 → 狐狸 → 獅子 → 烏龜 → 蛟</li>
+                <li><strong>體修 PVP：</strong>烏龜 → 兔子 → 獅子</li>
+                <li><strong>全職業 PVE：</strong><strong>紫炎獅</strong>（唯一首選）</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="natal-artifact" data-search="本命法寶 鑄寶 星河奕道棋 怒海滄瀾珠 陰陽渾天劍 滅靈神槍 辰龍寒天弓">
+          <div class="card-head">
+            <h3 class="card-title">本命法寶 · 鑄寶評價懶人包</h3>
+            <div class="card-meta"><span class="chip">by 𝐄𝐥𝐲𝐬𝐢𝐚𝐧</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h5>🟨 金鑄寶</h5>
+              <ul>
+                <li><strong>星河奕道棋（主力）：</strong>傷害最高，一星解鎖神通就有優秀實戰能力。</li>
+                <li><strong>怒海滄瀾珠（功能）：</strong>刷怪為主，有主力鑄寶後再考慮。</li>
+                <li><strong>陰陽渾天劍（主力）：</strong>雙目標克制鬼修，但高度依賴強化 9（強化 9 前較弱）。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>🟪 紫鑄寶</h5>
+              <ul>
+                <li><strong>滅靈神槍（主力）：</strong>傷害最高紫鑄寶，紫鑄寶首選。</li>
+                <li><strong>辰龍寒天弓（功能）：</strong>具備控制能力，特定場合有奇效。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== 境界專區 ==================== -->
+        <div class="cat-header" data-cat="境界專區">
+          <h2>🏔️ 境界專區（#反虛區 · #合體區 · #大乘）</h2>
+          <span>合體精進 · 仙靈 · 仙友 · 五行法則 · 七彩 · 熒惑 · 萬界天淵 · 領域 · 內丹</span>
+        </div>
+
+        <article class="card" id="heti-refine" data-search="合體精進 返虛 半步 完美 雷震子 404.26% 逆塵珠 奮起 金丹 紫丹 藍丹">
+          <div class="card-head">
+            <h3 class="card-title">【返虛】合體精進完全操作手冊</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 夜未央</span><span class="chip chip-gold">三路線切換</span></div>
+          </div>
+          <div class="callout tip">
+            <strong>核心原則：</strong>合體前中後期基礎吸收率差距小，收益遠不及精進／奮起，建議能準時突破者至少做到「完美返虛」再突破合體。過程中不使用秘藥／紅丹／萬妖果；確保萬妖果、萬妖令、引魔香、天機閣合體＆返虛修為福袋、境界突破禮包皆買滿，每日至少吃滿紫丹。<br/>
+            <strong>丹藥修為排序：</strong><code>合體金丹 &gt; 返虛金丹 &gt; 合體紫丹 &gt; 返虛紫丹 &gt; 合體藍丹</code><br/>
+            <strong>提前吃丹規則：</strong>若 <code>目前總數(合體金+合體紫+返虛金) + 每日獲取 &gt; 剩餘天數總次數</code> 就提前吃，順序為 <code>合體紫丹 &gt; 返虛金丹 &gt; 合體金丹</code>。
+          </div>
+
+          <div class="tabs" data-tabgroup="heti">
+            <button class="tab-btn active" data-tab="heti-a">路線 A：返虛「半步」</button>
+            <button class="tab-btn" data-tab="heti-b">路線 B：返虛「完美」</button>
+            <button class="tab-btn" data-tab="heti-c">路線 C：返虛「未達完美」</button>
+          </div>
+
+          <div class="tab-panel active" id="heti-a">
+            <ol>
+              <li><strong>主修／輔修突破合體：</strong>丹藥／靈氣／吐納給主修；丹藥吃紫丹（不夠吃返虛紫丹），金丹等仙友／古寶丹藥加成拿滿再吃。</li>
+              <li>將<strong>第三修練方向</strong>拉到合體前期。</li>
+              <li>主修拉到<strong>合體中期六重</strong>（解鎖仙友<strong>雷震子</strong>：合體中期六重＋法則金二重 1 層，129 級丹藥修為 +3%）。</li>
+              <li>第二修練方向拉到合體前期 <strong>404.26%</strong>（買突破禮包實際略低），再將第三修練方向拉到 <strong>404.26%</strong>。</li>
+              <li>修煉主修至無法獲取奮起 → 6. 突破輔修達<strong>「半步大乘」</strong> → 7. 修煉原先主修並吃秘藥／紅丹（丹藥加成拿滿）／萬妖果（化靈台前三項滿）。</li>
+            </ol>
+            <p style="font-size:13px; color:var(--text-muted);">
+              <strong>不拉第三修替代：</strong>步驟 3 後 → 輔修拉到合體前期 404.26% → 主修拉到合體中期 215.34% → 突破主／輔修達半步大乘。<br/>
+              <strong>逆塵珠注意：</strong>計算總修為而非主輔判定；若輔修總修為超過主修會無法吃逆塵珠，可將輔修設為第三方向繼續獲取。
+            </p>
+          </div>
+
+          <div class="tab-panel" id="heti-b">
+            <ol>
+              <li>主修突破合體（紫丹給主修，靈氣／吐納給輔修）。</li>
+              <li>輔修突破合體：平均提升主輔修，每日看合體中期一重奮起：<strong>達 25% 直接突破主修到中期</strong>；20% 以下不突破繼續吃到前期 100%，再看中期六重奮起（25% 以上再突）。<em>（30% 奮起吸收率 180% &gt; 前期+完美精進 178.5%；25% 雖略低但為解鎖雷震子建議突破。）</em></li>
+              <li>主修突破合體中期六重（解鎖雷震子），丹藥／靈氣／吐納給輔修。</li>
+              <li>將輔修拉到合體前期 404.26%<em>（若只要「合體完美」不衝半步，輔修到合體前期即可，不需卡 404.26%）</em>。</li>
+              <li>修煉主修至無法獲取奮起 → 6. 突破輔修達完美合體 → 7. 修煉原先主修並吃秘藥／紅丹／萬妖果。</li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" id="heti-c">
+            <ol>
+              <li>主修突破合體（合體紫丹不夠就給輔修吃返虛紫丹，再不夠吃主修合體藍丹；靈氣／吐納給輔修；若輔修到合體前主修已前期圓滿則直接突破）。</li>
+              <li>輔修突破合體：平均提升主輔修，<strong>只要有合體中期一重奮起就直接突破</strong>（無需看 % 數，中期本身多 5% 吸收率）；若皆 100% 仍無奮起則先突主修再拉輔修看中期六重奮起，否則輔修拉到 404.26%。</li>
+              <li>其餘步驟同上；<strong>化神的修為福袋無需購買</strong>。</li>
+            </ol>
+          </div>
+
+          <div class="callout warn">
+            <strong>跨系（物理／法術）輔修超越主修注意：</strong>系統切換主修判定會導致每日特惠主動古寶箱互換、原主修仙魔法寶無法裝備。請在轉換前先將仙魔法寶全部裝好且<strong>切勿卸下</strong>（或用轉修互轉），特惠自選箱等主修轉回再開或選非主動古寶。
+          </div>
+        </article>
+
+        <article class="card" id="xianling" data-search="仙靈 神遊三界 仙羽 鬼魔 妖巫 靈剎 人族 絕陣 葉仙友 楊戩 太乙真人 六耳獼猴 墓音 旱魃 妲己 狴犴 白澤">
+          <div class="card-head">
+            <h3 class="card-title">【返虛】仙靈機制與 PVP 評級</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 夜未央</span><span class="chip chip-violet">等定向再抽</span></div>
+          </div>
+          <ul>
+            <li><strong>基礎規則：</strong>神遊三界抽取，五種族三品級；神通需<strong>六階解鎖</strong>（至少兩隻同款當材料，未滿六階只會普攻）；絕陣自動釋放不打斷施法。</li>
+            <li><strong>養成建議：</strong>務必等<strong>「定向」</strong>再抽！初期以<strong>仙羽</strong>過渡，自選箱留給「已有一隻缺第二隻開神通」時；主力升完後去升<strong>靈剎</strong>（金紫藍全升，免上陣加數值）。絕陣陣眼 10 級後先以解鎖全部陣眼為目標，初期平均升 20~30 級再單升。</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>種族</th><th>定位與三同族合擊效果</th><th>PVP 推薦評級</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>仙羽</strong></td>
+                  <td>護盾、恢復氣血真元｜合擊：給予屏障</td>
+                  <td>
+                    <span class="stars">★★★★★</span> 葉仙友、楊戩<br/>
+                    <span class="stars">★★★☆☆</span> 太乙真人<br/>
+                    <span class="stars">★★☆☆☆</span> 精衛、知書童子、流星、熾焰玄鳳、靈兵<br/>
+                    <span class="stars">★☆☆☆☆</span> 太白金星
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>鬼魔</strong></td>
+                  <td>直接單體＆群體傷害｜合擊：無條件全體傷害</td>
+                  <td><span class="stars">★★★★☆</span> 六耳獼猴、墓音</td>
+                </tr>
+                <tr>
+                  <td><strong>妖巫</strong></td>
+                  <td>條件傷害與增減益｜合擊：依雙方狀態數增傷</td>
+                  <td>
+                    <span class="stars">★★★★☆</span> 旱魃、妲己、狴犴<br/>
+                    <span class="stars">★★★☆☆</span> 白澤<br/>
+                    <span class="stars">★★☆☆☆</span> 齊天大聖、藍因<br/>
+                    <span class="stars">★☆☆☆☆</span> 青白雙生、熊雄
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>靈剎</strong></td>
+                  <td>無須上陣即可提供數值｜合擊：自身 10% 神通增傷</td>
+                  <td>主力升完必全升（金紫藍皆升）</td>
+                </tr>
+                <tr>
+                  <td><strong>人族</strong></td>
+                  <td>日常系統增益｜合擊：必中定身</td>
+                  <td>依日常系統需求培養</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card" id="xianyou" data-search="仙友 路線表 零氪 微氪 限時 服藥加成 好感度">
+          <div class="card-head">
+            <h3 class="card-title">【返虛】仙友路線表</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 夜殿</span></div>
+          </div>
+          <p>仙友常與法則搭配：左表「推薦一」適用零氪與微氪，右表「推薦二」適用穩定氪仙友限時。兩者皆建議優先點出服藥加成節點，並在返虛期先囤好合體兩位服藥仙友的好感度道具。</p>
+          <div class="img-gallery">
+            <div class="img-item" data-full="https://media.discordapp.net/attachments/1539920912613376020/1540037271267450910/IMG_0386.png?ex=6b275bb9&is=6b260a39&hm=7c0d075b31fd03db9c44556964cf8c6fdc80108a4c0d02308fa307c012c49c7d">
+              <img src="https://media.discordapp.net/attachments/1539920912613376020/1540037271267450910/IMG_0386.png?ex=6b275bb9&is=6b260a39&hm=7c0d075b31fd03db9c44556964cf8c6fdc80108a4c0d02308fa307c012c49c7d" alt="仙友路線表" loading="lazy" />
+              <div class="img-caption">仙友完整路線圖（點擊放大）</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="five-elements" data-search="五行法則 金木水火土 閉關 道法果 一鍵閉關 天地">
+          <div class="card-head">
+            <h3 class="card-title">【返虛】五行法則 4 步驟與避坑</h3>
+            <div class="card-meta"><span class="chip">by 𝐄𝐥𝐲𝐬𝐢𝐚𝐧</span><span class="chip chip-crimson">勿一鍵閉關</span></div>
+          </div>
+          <ol>
+            <li><strong>開局準備：</strong>開放前存好 <strong>500 機緣</strong>，第一時間解鎖金木水火土五系（各 100 機緣）。</li>
+            <li><strong>10 級開局與單點突破：</strong>五系全升 10 級（總等級 50 解鎖閉關），挑領悟速度最快的一系集中灌到 50 級再換下一系。</li>
+            <li><strong>閉關滾雪球（核心技巧）：</strong>閉關收益即時計算，等級越高收益越大。正確流程：<code>吃 1 顆低品質道法果 → 出去升級法則 → 回去吃下一顆</code>。</li>
+            <li><strong>中後期梯隊升級：</strong>全系 50 級後以 100 級為階梯平均提升（<code>10 → 50 → 150 → 250 → 350 → 450</code>），最高與最低相差不超過 100 級。</li>
+          </ol>
+          <div class="callout warn">
+            <strong>⚠️ 兩大禁忌：</strong>① 絕對不要按<strong>「一鍵閉關」</strong>（會損失滾雪球收益）；② 前期千萬不要升<strong>「天地」</strong>（搶法則資源，等五系平均 350~450 級再考慮）。
+          </div>
+        </article>
+
+        <article class="card" id="qicai" data-search="七彩靈韻 合體 兩倍 福緣 萬妖 採礦">
+          <div class="card-head">
+            <h3 class="card-title">【合體】七彩靈韻重點提醒</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮</span><span class="chip chip-jade">啥都兩倍</span></div>
+          </div>
+          <p>簡單來說就是<strong>「啥都兩倍」</strong>：市集刷新次數、靈田生長週期、福緣獎勵、周天修為、秘境收益、丹藥服用次數、萬妖獎勵、採礦等皆翻倍。</p>
+          <div class="callout warn">
+            <strong>提前留手：</strong>七彩出來前會有通知，當週<strong>不要領取福緣獎勵、不要打萬妖、不要挖礦</strong>，等七彩正式啟用後再一次操作！
+          </div>
+        </article>
+
+        <article class="card" id="yinghuo" data-search="熒惑守心 合體 圖片攻略">
+          <div class="card-head">
+            <h3 class="card-title">【合體】熒惑守心圖文攻略</h3>
+            <div class="card-meta"><span class="chip">by 𝐄𝐥𝐲𝐬𝐢𝐚𝐧</span><span class="chip">4 張圖表</span></div>
+          </div>
+          <div class="img-gallery">
+            <div class="img-item" data-full="https://media.discordapp.net/attachments/1537514125574545418/1537514125813481603/image-4.webp?ex=6b27685d&is=6b2616dd&hm=820db7f7b6749eff9759f0b81d2ffde776d5d0ef87d2d1848c8cbf6c53a4715e&format=webp"><img src="https://media.discordapp.net/attachments/1537514125574545418/1537514125813481603/image-4.webp?ex=6b27685d&is=6b2616dd&hm=820db7f7b6749eff9759f0b81d2ffde776d5d0ef87d2d1848c8cbf6c53a4715e&format=webp" alt="熒惑守心1" loading="lazy" /><div class="img-caption">熒惑守心 1</div></div>
+            <div class="img-item" data-full="https://media.discordapp.com/attachments/1537514125574545418/1537514126635696148/image-13.png?ex=6b27685d&is=6b2616dd&hm=825348e5fbee4ff606959c5f4620a10bf7608d40ae464b2ef1c406a8c5545449&format=webp&quality=lossless"><img src="https://media.discordapp.com/attachments/1537514125574545418/1537514126635696148/image-13.png?ex=6b27685d&is=6b2616dd&hm=825348e5fbee4ff606959c5f4620a10bf7608d40ae464b2ef1c406a8c5545449&format=webp&quality=lossless" alt="熒惑守心2" loading="lazy" /><div class="img-caption">熒惑守心 2</div></div>
+            <div class="img-item" data-full="https://media.discordapp.com/attachments/1537514125574545418/1537514127000342609/image-18.png?ex=6b27685d&is=6b2616dd&hm=748ac78ed177f6f1cdfef24b98b83189f50fb5521f1c843b9f3ea400af6f83a2&format=webp&quality=lossless"><img src="https://media.discordapp.com/attachments/1537514125574545418/1537514127000342609/image-18.png?ex=6b27685d&is=6b2616dd&hm=748ac78ed177f6f1cdfef24b98b83189f50fb5521f1c843b9f3ea400af6f83a2&format=webp&quality=lossless" alt="熒惑守心3" loading="lazy" /><div class="img-caption">熒惑守心 3</div></div>
+            <div class="img-item" data-full="https://media.discordapp.com/attachments/1537514125574545418/1537514127386484836/image-19.png?ex=6b27685d&is=6b2616dd&hm=b86740c82d10126e6d669fe16cbadee2e51ec846f8a91fb6153972ce93292ef6&format=webp&quality=lossless"><img src="https://media.discordapp.com/attachments/1537514125574545418/1537514127386484836/image-19.png?ex=6b27685d&is=6b2616dd&hm=b86740c82d10126e6d669fe16cbadee2e51ec846f8a91fb6153972ce93292ef6&format=webp&quality=lossless" alt="熒惑守心4" loading="lazy" /><div class="img-caption">熒惑守心 4</div></div>
+          </div>
+        </article>
+
+        <article class="card" id="tianyuan" data-search="萬界天淵 大乘 仙舟 宗門大陣 蜃境 虛空骨龍 吞虛鯨 交鋒入侵 破界盤 戰功 鑄壇寶晶">
+          <div class="card-head">
+            <h3 class="card-title">【大乘】萬界天淵賽季全攻略</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 黃果戒癮所</span><span class="chip chip-gold">8 週賽季</span></div>
+          </div>
+          <ul>
+            <li><strong>賽季與大陣：</strong>八週一賽季、每週小結算，前三有稱號。位面前五霸主建立宗門大陣（最高 4 級需 45 人駐泊，血量 5700 萬）。<strong>仙舟務必建在大陣內</strong>，敵方須先破大陣才能打內部仙舟。</li>
+            <li><strong>仙舟升級：</strong>僅計入日常掛機、吐納與納靈石（吃丹／果子不計）。1 級 2 億+、10 級 4 億、20 級 16 億、滿級 25 級 20 億+（整季約 200 億）。拉滿獲 <strong>+85% 修煉速度</strong>與 <strong>+100% 額外引魔機率</strong>（限掛機與天淵）。開放前 <strong>40 小時</strong>存納靈石、預留吐納並與鄰近五人列陣。</li>
+            <li><strong>仙舟蜃境：</strong>雙方氣血百分比對波，不計入靈獸戰力（不可壓戰），失敗冷卻 8 小時。</li>
+            <li><strong>虛空妖獸（每日 8 點加次數）：</strong>
+              <ul>
+                <li>虛空骨龍：日 +1（週上限 7），每日 6 點、18 點刷新。</li>
+                <li>吞虛鯨主：日 +2（週上限 14），約 70 兆戰力兩輪神通，擊殺後 1 分鐘刷新。</li>
+                <li>吞虛鯨：日 +5（週上限 35），約 70 兆戰力一輪神通。</li>
+              </ul>
+            </li>
+            <li><strong>交鋒入侵（10:00～22:00）：</strong>平日大陣破後 6~7 分鐘復活；<strong>週末大陣破後不復活</strong>且打高排名宗門有積分加成（重點在週末！）。打大陣固定傷害（帶多段神通／法寶，天魔可提上限）；擊潰仙舟（主人氣血+真元 50% 白板血）使其修煉與引魔失效 5 分鐘。破界盤每週可換 99 個（100 機緣/個）。</li>
+            <li><strong>兌換商店（週重置）：</strong>鑄壇寶晶每週 15 個、古寶自選含兩套仙/兩套遺寶、功勳寶箱兌滿 1 萬可清異界入侵商店；解完週挑戰即可搬空核心資源。</li>
+          </ul>
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer; color:var(--gold); font-weight:600;">🖼️ 展開萬界天淵 12 張配圖</summary>
+            <div class="img-gallery">
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552091104481341/640.png?ex=6b276945&is=6b2617c5&hm=68bee2b43e16f797324b0d588c2a53afedcd6ebf8eecb93d36081d95ded3fcfd&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552091104481341/640.png?ex=6b276945&is=6b2617c5&hm=68bee2b43e16f797324b0d588c2a53afedcd6ebf8eecb93d36081d95ded3fcfd&" alt="天淵圖1" loading="lazy" /><div class="img-caption">圖 1</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552166207553536/640.png?ex=6b276957&is=6b2617d7&hm=7190799b62b2e85d944d05d30b181b7e849731790687adcda6d2c54b1eaae19f&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552166207553536/640.png?ex=6b276957&is=6b2617d7&hm=7190799b62b2e85d944d05d30b181b7e849731790687adcda6d2c54b1eaae19f&" alt="天淵圖2" loading="lazy" /><div class="img-caption">圖 2</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552241633861745/640.png?ex=6b276969&is=6b2617e9&hm=9929df9a95789c4ab3cfd4b887c7622ef6c99d3d2fa622c84766ef4381eeb530&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552241633861745/640.png?ex=6b276969&is=6b2617e9&hm=9929df9a95789c4ab3cfd4b887c7622ef6c99d3d2fa622c84766ef4381eeb530&" alt="天淵圖3" loading="lazy" /><div class="img-caption">圖 3</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552328803942571/640.png?ex=6b27697d&is=6b2617fd&hm=b946af141d520e30fcbb9fea3476bbbf02a12a6b0c20b67e8a17556166f0b2ee&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552328803942571/640.png?ex=6b27697d&is=6b2617fd&hm=b946af141d520e30fcbb9fea3476bbbf02a12a6b0c20b67e8a17556166f0b2ee&" alt="天淵圖4" loading="lazy" /><div class="img-caption">圖 4</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552393400684655/640.png?ex=6b27698d&is=6b26180d&hm=b14b4224d3b73f40fc74187c9c1f2ebf92ca4a84663b72e127d9e06969c596b&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552393400684655/640.png?ex=6b27698d&is=6b26180d&hm=b14b4224d3b73f40fc74187c9c1f2ebf92ca4a84663b72e127d9e06969c596b&" alt="天淵圖5" loading="lazy" /><div class="img-caption">圖 5</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552461411192962/640.png?ex=6b27699d&is=6b26181d&hm=8d1f44050c5fedee668ba383333b279a3845a57076d2b63d782baba8d8717b27&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552461411192962/640.png?ex=6b27699d&is=6b26181d&hm=8d1f44050c5fedee668ba383333b279a3845a57076d2b63d782baba8d8717b27&" alt="天淵圖6" loading="lazy" /><div class="img-caption">圖 6</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552551735402546/640.png?ex=6b2769b3&is=6b261833&hm=cbcd665c62b566267b3cfe53f69eeb7f1d8739e187aedf7828a1e7e02bf3321d&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552551735402546/640.png?ex=6b2769b3&is=6b261833&hm=cbcd665c62b566267b3cfe53f69eeb7f1d8739e187aedf7828a1e7e02bf3321d&" alt="天淵圖7" loading="lazy" /><div class="img-caption">圖 7</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552626104606790/640.png?ex=6b2769c4&is=6b261844&hm=21f8ca6ebcc6f0c33d93be06d64afd0ea28ffa49fb517b4c5113e6bca0f109a6&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552626104606790/640.png?ex=6b2769c4&is=6b261844&hm=21f8ca6ebcc6f0c33d93be06d64afd0ea28ffa49fb517b4c5113e6bca0f109a6&" alt="天淵圖8" loading="lazy" /><div class="img-caption">圖 8</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552682849607680/640.png?ex=6b2769d2&is=6b261852&hm=6b7283ae4bc78ef13baad406b2d720786182d479a8958b7081bda6cb4bd6c622&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552682849607680/640.png?ex=6b2769d2&is=6b261852&hm=6b7283ae4bc78ef13baad406b2d720786182d479a8958b7081bda6cb4bd6c622&" alt="天淵圖9" loading="lazy" /><div class="img-caption">圖 9</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579552784150175957/640.png?ex=6b2769ea&is=6b26186a&hm=562bc3575f70e37522c3778083fb60fc46355e5fba9034de7a48bac1442fe4cc&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579552784150175957/640.png?ex=6b2769ea&is=6b26186a&hm=562bc3575f70e37522c3778083fb60fc46355e5fba9034de7a48bac1442fe4cc&" alt="天淵圖10" loading="lazy" /><div class="img-caption">圖 10</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579553080217960621/image.png?ex=6b276a31&is=6b2618b1&hm=36a369a6898accc1e7011847ecfc3b765c53b276e0e87ad07054ae86ff59e27b&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579553080217960621/image.png?ex=6b276a31&is=6b2618b1&hm=36a369a6898accc1e7011847ecfc3b765c53b276e0e87ad07054ae86ff59e27b&" alt="天淵圖11" loading="lazy" /><div class="img-caption">圖 11</div></div>
+              <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1579552000624820305/1579553114695143565/image.png?ex=6b276a39&is=6b2618b9&hm=d3237ed19f4c8f51b65085415a68026701b63cfbc4372df95e39d96aafdc99e8&"><img src="https://cdn.discordapp.com/attachments/1579552000624820305/1579553114695143565/image.png?ex=6b276a39&is=6b2618b9&hm=d3237ed19f4c8f51b65085415a68026701b63cfbc4372df95e39d96aafdc99e8&" alt="天淵圖12" loading="lazy" /><div class="img-caption">圖 12</div></div>
+            </div>
+          </details>
+        </article>
+
+        <article class="card" id="domain" data-search="領域 玄靈 劍罡 純陽 爬塔 180 御魂 避坑">
+          <div class="card-head">
+            <h3 class="card-title">【大乘】領域選擇與重大避坑</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮</span><span class="chip chip-crimson">御魂避坑</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h5>🌌 三大領域特性</h5>
+              <ul>
+                <li><strong>玄靈領域（紫）：</strong>輸出極為平穩，適合追求穩定輸出。</li>
+                <li><strong>劍罡領域（藍）：</strong>上下限差距極大，適合喜歡賭上限。</li>
+                <li><strong>純陽領域（橘）：</strong>功能型領域，<strong>仙界爬塔必備利器</strong>。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h5>🧭 修煉順序</h5>
+              <ul>
+                <li>初始建議選<strong>藍色（劍罡）</strong>或<strong>紫色（玄靈）</strong>。</li>
+                <li>滿等 180 等後開啟第二領域，強烈推薦<strong>橘色（純陽）</strong>。</li>
+                <li>隨時可花費 <strong>500 機緣</strong>重置領域。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout warn">
+            <strong>⚠️ 【御魂避坑警告】</strong>強烈不推薦課金購買領域的御魂！實質提升微小、性價比極低。
+          </div>
+        </article>
+
+        <article class="card" id="neidan" data-search="靈獸內丹 龍血 龍髓 淬丹 丹火 丹紋 共鳴 TapTap">
+          <div class="card-head">
+            <h3 class="card-title">【大乘】靈獸內丹養成重點</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 無音 / 閻羅殿</span></div>
+          </div>
+          <ol>
+            <li>坊市和天機閣新增「<strong>龍血、龍髓</strong>」記得勾選。</li>
+            <li>會觸發兩個限時禮包：<strong>6 積分（升級）</strong>與 <strong>30 積分（淬丹）</strong>，建議不要錯過（首日不急，後續淬了再觸發）。</li>
+            <li><strong>氪金：</strong>長期權益 &gt; 特惠贈禮；高氪刷丹火週禮包性價比極低，建議買 3 次 10 日權益（最多累計 3 次）。</li>
+            <li><strong>槽位順序：</strong>先升主寵開丹紋，前兩個升 5 開第三個；壓戰及副寵養成高者開第二隻寵物槽位；副寵低者先開第一隻寵物的第四槽位（前三槽皆 10 級）。</li>
+            <li><strong>丹火焠鍊：</strong>盡量晚做（升級過程會隨機凝結丹紋，焠鍊必得丹紋），建議第四槽位開啟後再刷；獲共鳴後去神通排軸（注意內丹卡小世界）。</li>
+          </ol>
+          <p>🔗 外部延伸閱讀：<a href="https://www.taptap.cn/moment/796386203829012993" target="_blank" rel="noopener">靈獸內丹共鳴養成實用攻略（TapTap）</a></p>
+          <div class="img-gallery">
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1554486864554098778/1554486922649272370/IMG_2026.png?ex=6b273103&is=6b25df83&hm=d6f6b2d2236f9a49abd6309ee17255157037ac8957856268c14b7b5d8f49a0e5&"><img src="https://cdn.discordapp.com/attachments/1554486864554098778/1554486922649272370/IMG_2026.png?ex=6b273103&is=6b25df83&hm=d6f6b2d2236f9a49abd6309ee17255157037ac8957856268c14b7b5d8f49a0e5&" alt="內丹圖1" loading="lazy" /><div class="img-caption">內丹附圖 1</div></div>
+            <div class="img-item" data-full="https://cdn.discordapp.com/attachments/1554486864554098778/1554486923265970186/image.png?ex=6b273103&is=6b25df83&hm=c3571b40a7a0c8335731d33dd31875ec1f15ece2a356f084027843c09a6b5270&"><img src="https://cdn.discordapp.com/attachments/1554486864554098778/1554486923265970186/image.png?ex=6b273103&is=6b25df83&hm=c3571b40a7a0c8335731d33dd31875ec1f15ece2a356f084027843c09a6b5270&" alt="內丹圖2" loading="lazy" /><div class="img-caption">內丹附圖 2</div></div>
+          </div>
+        </article>
+
+        <!-- ==================== 週活動與問答 ==================== -->
+        <div class="cat-header" data-cat="週活動與問答">
+          <h2>🎯 週活動、崑崙與問答精選</h2>
+          <span>#週活動及崑崙 · #攻略問答區</span>
+        </div>
+
+        <article class="card" id="kunlun" data-search="崑崙 古寶 混元引魔珠 紫闕合道爐 玄黃納靈印 天機化身盤 璇璣吐納珏 陰陽戮道燈 竊天福澤葫 氪金 積分">
+          <div class="card-head">
+            <h3 class="card-title">崑崙古寶順序與氪金檔位</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 夜未央</span><span class="chip chip-gold">每兩月一輪</span></div>
+          </div>
+          <h4>建議獲取順序（前三次僅可獲【混元引魔珠】）</h4>
+          <div class="flow">
+            <span class="flow-node hi">混元引魔珠</span><span class="flow-arrow">→</span>
+            <span class="flow-node">陰陽戮道燈</span><span class="flow-arrow">→</span>
+            <span class="flow-node">紫闕合道爐</span><span class="flow-arrow">→</span>
+            <span class="flow-node">玄黃納靈印</span><span class="flow-arrow">→</span>
+            <span class="flow-node">璇璣吐納珏</span><span class="flow-arrow">→</span>
+            <span class="flow-node">天機化身盤</span><span class="flow-arrow">→</span>
+            <span class="flow-node">竊天福澤葫（最後）</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted);">※ 若目標為修為進度，可優先兌換【紫闕合道爐】【玄黃納靈印】【璇璣吐納珏】。</p>
+
+          <h4>單次活動氪金檔位（60 碎片合成，全力換碎片）</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>積分檔位</th><th>購買組合</th><th>預期收穫</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>6 積分</strong></td><td>6</td><td>10 古寶碎片</td></tr>
+                <tr><td><strong>18 積分</strong></td><td>五日簽到</td><td>20 古寶碎片</td></tr>
+                <tr><td><strong>54 積分</strong></td><td>6 + 18 + 30</td><td>30 古寶碎片</td></tr>
+                <tr><td><strong>190 積分</strong></td><td>6 + 18 + 68 + 98</td><td>30 ~ 40 古寶碎片</td></tr>
+                <tr><td><strong>220 積分</strong></td><td>6 + 18 + 30 + 68 + 98</td><td><strong>必出古寶</strong></td></tr>
+                <tr><td><strong>348 積分</strong></td><td>6 + 18 + 30 + 68 + 98 + 128</td><td>三星當期古寶（需等簽到 5 日）</td></tr>
+                <tr><td><strong>476 積分</strong></td><td>128 及以下全買</td><td>立得三星古寶（40 當期＋120 自選碎片）</td></tr>
+                <tr><td><strong>1460 積分</strong></td><td>328 及以下全買</td><td>190 碎片 ～ 概率四星古寶</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>新增古寶【竊天福澤葫】：</strong>基礎為物法破防，每日首顆福澤秘藥加基礎修為，整體較弱建議最後拿；若意外三星／四星，鍛靈詞條選：<strong>吐納經驗加成、高修繼承輔修修煉、洞府靈氣加成、減輕罪孽</strong>。
+          </div>
+        </article>
+
+        <article class="card" id="weekly-charts" data-search="摘星樓 探寶 獸潮 週活動 圖表">
+          <div class="card-head">
+            <h3 class="card-title">週活動圖表：摘星樓 / 探寶 / 獸潮</h3>
+            <div class="card-meta"><span class="chip">by 夜蓮 / 蓮笙吾夢</span></div>
+          </div>
+          <div class="img-gallery">
+            <div class="img-item" data-full="https://media.discordapp.net/attachments/1572815375458897930/1572815447819026432/image.png?ex=6b274b08&is=6b25f988&hm=81789d18e8d0c0094369b993410c2b5ae7b4c9796f1a3056c329bdc6b7f56198&format=webp&quality=lossless&width=606&height=768">
+              <img src="https://media.discordapp.com/attachments/1572815375458897930/1572815447819026432/image.png?ex=6b274b08&is=6b25f988&hm=81789d18e8d0c0094369b993410c2b5ae7b4c9796f1a3056c329bdc6b7f56198&format=webp&quality=lossless&width=606&height=768" alt="摘星樓" loading="lazy" />
+              <div class="img-caption">摘星樓攻略表</div>
+            </div>
+            <div class="img-item" data-full="https://media.discordapp.com/attachments/1508832356805509232/1508832357023617115/image.png?ex=6b2736e2&is=6b25e562&hm=91fe0b1b3523bf656c4ed16347495eb8b6b28456a3d28f1012d871fb35e86032&format=webp&quality=lossless">
+              <img src="https://media.discordapp.com/attachments/1508832356805509232/1508832357023617115/image.png?ex=6b2736e2&is=6b25e562&hm=91fe0b1b3523bf656c4ed16347495eb8b6b28456a3d28f1012d871fb35e86032&format=webp&quality=lossless" alt="探寶" loading="lazy" />
+              <div class="img-caption">探寶攻略表</div>
+            </div>
+            <div class="img-item" data-full="https://media.discordapp.com/attachments/1508832259673948371/1508832260030201876/IMG_3744.jpg?ex=6b2736cb&is=6b25e54b&hm=96ca674b40094f3510a4a3f5b35bf61c5f45e942e0e96feea47a190300806e4d&format=webp&width=512&height=512">
+              <img src="https://media.discordapp.com/attachments/1508832259673948371/1508832260030201876/IMG_3744.jpg?ex=6b2736cb&is=6b25e54b&hm=96ca674b40094f3510a4a3f5b35bf61c5f45e942e0e96feea47a190300806e4d&format=webp&width=512&height=512" alt="獸潮1" loading="lazy" />
+              <div class="img-caption">獸潮攻略表 1</div>
+            </div>
+            <div class="img-item" data-full="https://media.discordapp.com/attachments/1508832259673948371/1508832260663803994/image.png?ex=6b2736cb&is=6b25e54b&hm=93e592d6d3b79384ccf6627dc4ddfe044105dc8419619176acb4724ba7059bef&format=webp&quality=lossless&width=512&height=512">
+              <img src="https://media.discordapp.com/attachments/1508832259673948371/1508832260663803994/image.png?ex=6b2736cb&is=6b25e54b&hm=93e592d6d3b79384ccf6627dc4ddfe044105dc8419619176acb4724ba7059bef&format=webp&quality=lossless&width=512&height=512" alt="獸潮2" loading="lazy" />
+              <div class="img-caption">獸潮攻略表 2</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="qa" data-search="問答 半步 完美 靈界仙露 躍遷 血修神通 鈴喵">
+          <div class="card-head">
+            <h3 class="card-title">攻略問答區精選共識</h3>
+            <div class="card-meta"><span class="chip">#攻略問答區</span></div>
+          </div>
+          <ul>
+            <li><strong>Q：半步還是完美？</strong><br/>
+              共識：返虛期能做「半步」盡量做（晚一兩週也可接受）；完美返虛仍有賺（85%+20%=105%）。但從<strong>合體期及後續開始</strong>，完美不如直衝主修中期，建議<strong>「要嘛大成，要嘛半步」</strong>（無課／小課失誤多可直衝大成）。<br/>
+              🎬 參考影片：<a href="https://b23.tv/FnUDGJy" target="_blank" rel="noopener">Bilibili — 卡奮起返虛合體半步攻略</a>
+            </li>
+            <li><strong>Q：靈界仙露能加多少修為？</strong><br/>
+              返虛中期任務給的靈界仙露總計約可加 <strong>20% 左右中期修為</strong>（實測 80% 吃完達 101%；120% 藥效約需累積 80~103 個）。
+            </li>
+            <li><strong>其他長期討論串索引（請至 Discord 原串查閱細節）：</strong>
+              <ul>
+                <li><strong>鈴喵（442 則）：</strong>人界儒修飛升前果子分配等長期 Q&amp;A。</li>
+                <li><strong>躍遷相關（226 則）：</strong>宗門／位面躍遷名額、自費 20 令、尊位與囤令討論。</li>
+                <li><strong>血修神通（100 則）：</strong>血修神通等級、研習配置與連葬點法。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <footer>
+          整理自 Discord 伺服器「長樂｜Changle」— 陸・百趣｜OTHERS 類別 · 註：Discord 原始附圖連結具時效簽章，若未來圖片失效可回原頻道查閱。
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="關閉">✕</button>
+    <img id="lightboxImg" src="" alt="放大預覽" />
+  </div>
+
+  <div class="toast" id="toast">已複製密令！</div>
+
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    function setTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '☀️ 切換日間' : '🌙 切換夜間';
+      localStorage.setItem('baiqu-theme', t);
+    }
+    const savedTheme = localStorage.getItem('baiqu-theme');
+    if (savedTheme) setTheme(savedTheme);
+    themeBtn.addEventListener('click', () => {
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Mobile sidebar
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('backdrop');
+    const menuBtn = document.getElementById('menuBtn');
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      backdrop.classList.toggle('open');
+    });
+    backdrop.addEventListener('click', closeSidebar);
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        closeSidebar();
+      });
+    });
+
+    // Tabs
+    document.querySelectorAll('.tabs').forEach(group => {
+      const btns = group.querySelectorAll('.tab-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const parent = group.parentElement;
+          parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          const target = parent.querySelector('#' + btn.dataset.tab);
+          if (target) target.classList.add('active');
+        });
+      });
+    });
+
+    // Copy buttons
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`已複製密令：${text}`);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(`已複製密令：${text}`);
+        }
+      });
+    });
+
+    // Search filter
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const cards = Array.from(document.querySelectorAll('article.card'));
+    const catHeaders = Array.from(document.querySelectorAll('.cat-header'));
+    const emptyState = document.getElementById('emptyState');
+    const emptyQuery = document.getElementById('emptyQuery');
+
+    function filterCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle('show', q.length > 0);
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const hay = ((card.dataset.search || '') + ' ' + card.textContent).toLowerCase();
+        const show = !q || hay.includes(q);
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      catHeaders.forEach(h => {
+        let el = h.nextElementSibling;
+        let hasVisible = false;
+        while (el && !el.classList.contains('cat-header') && el.tagName !== 'FOOTER') {
+          if (el.matches('article.card') && el.style.display !== 'none') {
+            hasVisible = true;
+            break;
+          }
+          el = el.nextElementSibling;
+        }
+        h.style.display = hasVisible ? '' : 'none';
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      emptyQuery.textContent = searchInput.value.trim();
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      filterCards();
+      searchInput.focus();
+    });
+
+    // Image Lightbox + graceful fallback for expired Discord CDN links
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.img-item').forEach(item => {
+      const img = item.querySelector('img');
+      if (img) {
+        img.addEventListener('error', () => {
+          const cap = item.querySelector('.img-caption')?.textContent || '附圖';
+          item.innerHTML = `<div class="img-expired">🖼️ ${cap}<br/><small>Discord 圖床連結已過期，請回原頻道檢視</small></div>`;
+          item.style.cursor = 'default';
+        });
+      }
+      item.addEventListener('click', () => {
+        if (!item.querySelector('img')) return;
+        lightboxImg.src = item.dataset.full || img.src;
+        lightbox.classList.add('open');
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
