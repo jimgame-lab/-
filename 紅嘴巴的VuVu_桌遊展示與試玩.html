@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《尋路‧紅嘴巴的 VuVu》文學轉譯桌遊｜數位成果展示與試玩</title>
+  <style>
+    :root {
+      --bg-dark: #1C1815;
+      --bg-card: #27221E;
+      --bg-paper: #F7F1E5;
+      --crimson: #A82424;
+      --crimson-light: #D64545;
+      --ochre: #D49B4B;
+      --sage: #4B6E5B;
+      --slate: #7A7269;
+      --text-light: #F5EFE6;
+      --text-muted: #BEB4A7;
+      --border: rgba(212, 155, 75, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Subtle Paiwan diamond motif top bar */
+    .motif-bar {
+      height: 10px;
+      background-image: repeating-linear-gradient(
+        135deg,
+        var(--crimson) 0px,
+        var(--crimson) 12px,
+        var(--ochre) 12px,
+        var(--ochre) 16px,
+        #1C1815 16px,
+        #1C1815 24px
+      );
+    }
+
+    header {
+      text-align: center;
+      padding: 2.6rem 1.5rem 1.8rem;
+      background: radial-gradient(circle at 50% 0%, rgba(168, 36, 36, 0.26), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: var(--ochre);
+      border: 1px solid var(--ochre);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 span { color: var(--crimson-light); }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.3rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* Navigation Tabs */
+    nav.tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 1rem;
+      background: #151210;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-light); background: rgba(255,255,255,0.05); }
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson-light);
+      box-shadow: 0 4px 14px rgba(168, 36, 36, 0.35);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .section { display: none; animation: fadeIn 0.3s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2.sec-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+      color: var(--ochre);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    p.sec-sub {
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
+      font-size: 0.95rem;
+    }
+
+    /* Board SVG Showcase */
+    .board-wrapper {
+      background: #221D19;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    .board-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 45%, #2F2923 0%, #1B1714 100%);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .info-box h3 {
+      color: var(--ochre);
+      font-size: 1.08rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .info-box li { margin-bottom: 0.35rem; }
+
+    /* Flip Cards */
+    .card-filter {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .filter-btn.active {
+      background: var(--ochre);
+      color: #1C1815;
+      font-weight: 700;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 310px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    .flip-front {
+      background: linear-gradient(160deg, #2E2823 0%, #1E1A17 100%);
+    }
+
+    .flip-back {
+      background: linear-gradient(160deg, #F7F1E5 0%, #EADEC8 100%);
+      color: #241E1A;
+      transform: rotateY(180deg);
+      border-color: var(--crimson);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-memory { background: rgba(168, 36, 36, 0.25); color: #FF9A9A; border: 1px solid var(--crimson-light); }
+    .tag-memory-back { background: var(--crimson); color: #fff; }
+    .tag-char { background: rgba(75, 110, 91, 0.3); color: #A6DFC0; border: 1px solid #6BA384; }
+    .tag-event { background: rgba(212, 155, 75, 0.22); color: var(--ochre); border: 1px solid var(--ochre); }
+
+    .card-title { font-size: 1.2rem; font-weight: 800; margin: 0.5rem 0 0.35rem; }
+    .card-quote { font-size: 0.92rem; font-style: italic; opacity: 0.9; }
+    .card-effect {
+      font-size: 0.84rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.22);
+      border-left: 3px solid var(--ochre);
+    }
+    .flip-back .card-effect {
+      background: rgba(168, 36, 36, 0.1);
+      border-left-color: var(--crimson);
+      color: #3B1A1A;
+    }
+
+    .flip-hint {
+      font-size: 0.78rem;
+      text-align: right;
+      opacity: 0.7;
+    }
+
+    /* Rules Flow */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--crimson);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      color: var(--ochre);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .step-card h3 { font-size: 1.08rem; margin: 0.25rem 0 0.5rem; }
+    .step-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Playable Demo */
+    .demo-hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hud-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+    }
+
+    .hud-label { font-size: 0.8rem; color: var(--text-muted); }
+    .hud-val { font-size: 1.5rem; font-weight: 800; color: var(--ochre); margin-top: 0.15rem; }
+    .hud-val.danger { color: var(--crimson-light); }
+    .hud-val.good { color: #7FD1A5; }
+
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .node-card {
+      background: #25201C;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1rem;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .node-card.current {
+      border-color: var(--ochre);
+      box-shadow: 0 0 0 3px rgba(212, 155, 75, 0.22);
+      background: #2E2720;
+    }
+
+    .node-card.cleared { border-color: var(--sage); }
+
+    .node-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .node-title { font-weight: 700; font-size: 1rem; }
+    .fog-badge {
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(168, 36, 36, 0.28);
+      color: #FFB0B0;
+    }
+    .fog-badge.clear {
+      background: rgba(75, 110, 91, 0.35);
+      color: #A6DFC0;
+    }
+
+    .node-meta { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .action-btn {
+      background: #3A322B;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.42rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .action-btn:hover:not(:disabled) { background: var(--ochre); color: #1C1815; }
+    .action-btn.primary { background: var(--crimson); border-color: var(--crimson-light); }
+    .action-btn.primary:hover:not(:disabled) { background: var(--crimson-light); color: #fff; }
+    .action-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .log-panel {
+      background: #14110F;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      max-height: 210px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+    }
+
+    .log-item {
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+      color: var(--text-muted);
+    }
+    .log-item:first-child { color: var(--text-light); font-weight: 600; }
+    .log-item span.hl { color: var(--ochre); }
+    .log-item span.red { color: var(--crimson-light); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--slate);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="motif-bar"></div>
+  <header>
+    <div class="badge">期末文學轉譯創意計劃｜數位桌遊原型展示</div>
+    <h1>《尋路‧<span>紅嘴巴的 VuVu</span>》</h1>
+    <p>改編自排灣族女作家利格拉樂‧阿烏（Liglav A-wu）1997 年經典散文報導集《紅嘴巴的 VuVu》——一款以「田野踏查、跨越語言隔閡、合作對抗遺忘」為核心的敘事策略桌遊。</p>
+    <div class="meta-pills">
+      <div class="pill">👥 2–4 人合作</div>
+      <div class="pill">⏱️ 30–45 分鐘</div>
+      <div class="pill">🎯 12 歲以上適用</div>
+      <div class="pill">📖 原著：晨星出版社（1997）</div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('board', this)">1. 版圖與配件圖示</button>
+    <button class="tab-btn" onclick="switchTab('cards', this)">2. 互動牌面圖鑑</button>
+    <button class="tab-btn" onclick="switchTab('rules', this)">3. 遊戲規則與流程</button>
+    <button class="tab-btn" onclick="switchTab('demo', this)">4. 線上迷你試玩</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: BOARD & COMPONENTS -->
+    <section id="tab-board" class="section active">
+      <h2 class="sec-title">🗺️ 中央主版圖示意圖</h2>
+      <p class="sec-sub">版圖將原著中的六個代表性部落與地景串聯為田野路線，上方為「時代遺忘軌（12 格）」，下方為「VuVu 記憶書桌（目標完成 5 篇記憶誌）」。</p>
+
+      <div class="board-wrapper">
+        <svg class="board-svg" viewBox="0 0 920 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Forgetting Track -->
+          <rect x="40" y="22" width="840" height="58" rx="10" fill="#2A211C" stroke="#D49B4B" stroke-opacity="0.45"/>
+          <text x="60" y="45" fill="#D49B4B" font-size="13" font-weight="700">時代遺忘軌（抵達第 12 格則部落記憶消逝）</text>
+          <g id="track-cells">
+            <rect x="60" y="54" width="58" height="16" rx="4" fill="#4B6E5B"/><text x="89" y="66" fill="#fff" font-size="10" text-anchor="middle">1</text>
+            <rect x="125" y="54" width="58" height="16" rx="4" fill="#4B6E5B"/><text x="154" y="66" fill="#fff" font-size="10" text-anchor="middle">2</text>
+            <rect x="190" y="54" width="58" height="16" rx="4" fill="#5D6B4A"/><text x="219" y="66" fill="#fff" font-size="10" text-anchor="middle">3</text>
+            <rect x="255" y="54" width="58" height="16" rx="4" fill="#7D6B3F"/><text x="284" y="66" fill="#fff" font-size="10" text-anchor="middle">4</text>
+            <rect x="320" y="54" width="58" height="16" rx="4" fill="#9E6D3B"/><text x="349" y="66" fill="#fff" font-size="10" text-anchor="middle">5</text>
+            <rect x="385" y="54" width="58" height="16" rx="4" fill="#B56535"/><text x="414" y="66" fill="#fff" font-size="10" text-anchor="middle">6</text>
+            <rect x="450" y="54" width="58" height="16" rx="4" fill="#B85332"/><text x="479" y="66" fill="#fff" font-size="10" text-anchor="middle">7</text>
+            <rect x="515" y="54" width="58" height="16" rx="4" fill="#B84232"/><text x="544" y="66" fill="#fff" font-size="10" text-anchor="middle">8</text>
+            <rect x="580" y="54" width="58" height="16" rx="4" fill="#B0322C"/><text x="609" y="66" fill="#fff" font-size="10" text-anchor="middle">9</text>
+            <rect x="645" y="54" width="58" height="16" rx="4" fill="#A82424"/><text x="674" y="66" fill="#fff" font-size="10" text-anchor="middle">10</text>
+            <rect x="710" y="54" width="58" height="16" rx="4" fill="#8C1B1B"/><text x="739" y="66" fill="#fff" font-size="10" text-anchor="middle">11</text>
+            <rect x="775" y="54" width="82" height="16" rx="4" fill="#5E0E0E" stroke="#FF7A7A"/><text x="816" y="66" fill="#FFD2D2" font-size="10" text-anchor="middle">12 遺忘終點</text>
+          </g>
+
+          <!-- Paths connecting 6 tribal locations -->
+          <g stroke="#D49B4B" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.55">
+            <line x1="180" y1="185" x2="460" y2="155" />
+            <line x1="460" y1="155" x2="740" y2="185" />
+            <line x1="180" y1="185" x2="240" y2="330" />
+            <line x1="460" y1="155" x2="460" y2="310" />
+            <line x1="740" y1="185" x2="680" y2="330" />
+            <line x1="240" y1="330" x2="460" y2="310" />
+            <line x1="460" y1="310" x2="680" y2="330" />
+          </g>
+
+          <!-- Node 1: Vuvu Stone House -->
+          <g transform="translate(80,145)">
+            <rect width="200" height="80" rx="12" fill="#3B2320" stroke="#D64545" stroke-width="2"/>
+            <text x="100" y="28" fill="#FFADAD" font-size="12" text-anchor="middle" font-weight="700">起點｜〈紅嘴巴的 VuVu〉</text>
+            <text x="100" y="50" fill="#FFF" font-size="15" text-anchor="middle" font-weight="800">① 外婆的排灣石板屋</text>
+            <text x="100" y="68" fill="#D9CFC1" font-size="11" text-anchor="middle">家族記憶・書寫成篇據點</text>
+          </g>
+
+          <!-- Node 2: Mayasvi -->
+          <g transform="translate(360,115)">
+            <rect width="200" height="80" rx="12" fill="#2A2622" stroke="#D49B4B" stroke-width="1.8"/>
+            <text x="100" y="28" fill="#D49B4B" font-size="12" text-anchor="middle" font-weight="700">〈來到 Mayasvi 的部落〉</text>
+            <text x="100" y="50" fill="#FFF" font-size="15" text-anchor="middle" font-weight="800">③ 阿里山 Mayasvi 祭場</text>
+            <text x="100" y="68" fill="#BEB4A7" font-size="11" text-anchor="middle">傳統祭儀・神聖空間</text>
+          </g>
+
+          <!-- Node 3: Aohua -->
+          <g transform="translate(640,145)">
+            <rect width="200" height="80" rx="12" fill="#222B28" stroke="#6BA384" stroke-width="1.8"/>
+            <text x="100" y="28" fill="#A6DFC0" font-size="12" text-anchor="middle" font-weight="700">〈澳花記載〉</text>
+            <text x="100" y="50" fill="#FFF" font-size="15" text-anchor="middle" font-weight="800">② 澳花村海岸聚落</text>
+            <text x="100" y="68" fill="#BEB4A7" font-size="11" text-anchor="middle">早期田野・部落日常</text>
+          </g>
+
+          <!-- Node 4: 49 People Song -->
+          <g transform="translate(140,290)">
+            <rect width="200" height="80" rx="12" fill="#2B2420" stroke="#D49B4B" stroke-width="1.8"/>
+            <text x="100" y="28" fill="#D49B4B" font-size="12" text-anchor="middle" font-weight="700">〈四十九個人的歌與舞〉</text>
+            <text x="100" y="50" fill="#FFF" font-size="15" text-anchor="middle" font-weight="800">⑤ 歌謠與古調廣場</text>
+            <text x="100" y="68" fill="#BEB4A7" font-size="11" text-anchor="middle">部落歌舞・集體生命力</text>
+          </g>
+
+          <!-- Node 5: Forgotten Ritual Ground -->
+          <g transform="translate(360,270)">
+            <rect width="200" height="80" rx="12" fill="#262428" stroke="#9B90A8" stroke-width="1.8"/>
+            <text x="100" y="28" fill="#C9C0D6" font-size="12" text-anchor="middle" font-weight="700">〈被遺忘的祭場〉</text>
+            <text x="100" y="50" fill="#FFF" font-size="15" text-anchor="middle" font-weight="800">⑥ 霧中的遺忘祭場</text>
+            <text x="100" y="68" fill="#BEB4A7" font-size="11" text-anchor="middle">文化省思・文明悼念</text>
+          </g>
+
+          <!-- Node 6: Heping Village -->
+          <g transform="translate(580,290)">
+            <rect width="200" height="80" rx="12" fill="#36221F" stroke="#D64545" stroke-width="1.8"/>
+            <text x="100" y="28" fill="#FF9A9A" font-size="12" text-anchor="middle" font-weight="700">〈和平村抗爭水泥專業區〉</text>
+            <text x="100" y="50" fill="#FFF" font-size="15" text-anchor="middle" font-weight="800">④ 和平村山林前線</text>
+            <text x="100" y="68" fill="#BEB4A7" font-size="11" text-anchor="middle">土地抗爭・環境正義</text>
+          </g>
+
+          <!-- Bottom Memory Desk -->
+          <rect x="40" y="408" width="840" height="72" rx="10" fill="#231D18" stroke="#D49B4B" stroke-opacity="0.5"/>
+          <text x="60" y="432" fill="#D49B4B" font-size="13" font-weight="700">VuVu 的記憶書桌（合作完成以下 5 篇《田野記憶誌》即獲得勝利）</text>
+          <g transform="translate(60, 444)">
+            <rect x="0" y="0" width="148" height="24" rx="5" fill="#3B2320" stroke="#D64545"/><text x="74" y="16" fill="#FFD2D2" font-size="11" text-anchor="middle">① 家族記憶篇</text>
+            <rect x="162" y="0" width="148" height="24" rx="5" fill="#2B2720" stroke="#D49B4B"/><text x="236" y="16" fill="#F5DFB8" font-size="11" text-anchor="middle">② 部落歌舞篇</text>
+            <rect x="324" y="0" width="148" height="24" rx="5" fill="#222B28" stroke="#6BA384"/><text x="398" y="16" fill="#C4EBD6" font-size="11" text-anchor="middle">③ 傳統祭儀篇</text>
+            <rect x="486" y="0" width="148" height="24" rx="5" fill="#36221F" stroke="#D64545"/><text x="560" y="16" fill="#FFB8B8" font-size="11" text-anchor="middle">④ 土地抗爭篇</text>
+            <rect x="648" y="0" width="148" height="24" rx="5" fill="#28252E" stroke="#9B90A8"/><text x="722" y="16" fill="#DCD4E8" font-size="11" text-anchor="middle">⑤ 文化省思篇</text>
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="sec-title">🧩 實體配件規格一覽</h2>
+      <p class="sec-sub">美術風格採用排灣族傳統陶壺大地色、檳榔紅與菱形幾何紋飾，強調溫潤的手感與文學收藏價值。</p>
+      <div class="grid-3">
+        <div class="info-box">
+          <h3>🃏 卡牌類（共 43 張）</h3>
+          <ul>
+            <li><strong>角色身分卡 × 4</strong>（返鄉的女兒、田野記者、母語復振青年、原運行動者）</li>
+            <li><strong>VuVu 記憶卡 × 24</strong>（雙面印刷：正面隔閡印象、背面口述歷史與原著金句）</li>
+            <li><strong>時代衝擊事件卡 × 15</strong>（涵蓋水泥開發、國語政策、青年外移等歷史脈絡）</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>🪵 木質與紙板指示物</h3>
+          <ul>
+            <li><strong>文化信物 × 18</strong>（紅檳榔、琉璃珠、月桃葉、錄音帶、手寫筆記）</li>
+            <li><strong>隔閡標記（灰色霧塊）× 15</strong>（象徵語言斷層與文化疏離）</li>
+            <li><strong>遺忘進度標記 × 1</strong>（木製沙漏造型，置於時代遺忘軌）</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>📚 隨盒附贈文學手冊</h3>
+          <ul>
+            <li><strong>遊戲規則書 × 1</strong>（含簡易圖解與首次遊玩教學）</li>
+            <li><strong>《紅嘴巴的 VuVu》導讀小冊 × 1</strong>（對照每張卡牌與原著篇章，引導玩家回頭閱讀文本）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE CARD GALLERY -->
+    <section id="tab-cards" class="section">
+      <h2 class="sec-title">🃏 互動牌面圖鑑展示</h2>
+      <p class="sec-sub">點擊任何一張 <strong>VuVu 記憶卡</strong> 可體驗「突破語言隔閡」的雙面翻轉設計！</p>
+
+      <div class="card-filter">
+        <button class="filter-btn active" onclick="filterCards('all', this)">全部牌面</button>
+        <button class="filter-btn" onclick="filterCards('memory', this)">VuVu 記憶卡（可翻面）</button>
+        <button class="filter-btn" onclick="filterCards('char', this)">角色身分卡</button>
+        <button class="filter-btn" onclick="filterCards('event', this)">時代衝擊事件卡</button>
+      </div>
+
+      <div class="grid-3" id="card-gallery">
+        <!-- Memory Card 1 -->
+        <div class="flip-card" data-type="memory" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <span class="card-tag tag-memory">VuVu 記憶卡｜正面：隔閡狀態</span>
+                <div class="card-title">紅嘴巴的微笑</div>
+                <p class="card-quote">「小時候在眷村長大，我曾害怕外婆那張嚼著檳榔、紅通通的嘴巴，也聽不懂她急促的排灣族語……」</p>
+              </div>
+              <div>
+                <div class="card-effect">📍 外婆的排灣石板屋｜主題：家族記憶<br>🔒 需先移除當地「隔閡標記」方可翻面收錄</div>
+                <div class="flip-hint">👆 點擊翻面閱讀深層記憶</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <span class="card-tag tag-memory-back">VuVu 記憶卡｜背面：突破隔閡</span>
+                <div class="card-title">紅嘴巴的微笑</div>
+                <p class="card-quote">「直到長大重返大武山下，才明白那抹鮮紅不是野蠻的印記，而是 VuVu 與土地相連、溫柔卻堅韌的生命底色。」</p>
+              </div>
+              <div>
+                <div class="card-effect">✨ <strong>收錄效果</strong>：所有玩家立即移除所在部落的 1 個「隔閡標記」。</div>
+                <div class="flip-hint">👆 點擊翻回正面</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Memory Card 2 -->
+        <div class="flip-card" data-type="memory" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <span class="card-tag tag-memory">VuVu 記憶卡｜正面：隔閡狀態</span>
+                <div class="card-title">四十九個人的歌與舞</div>
+                <p class="card-quote">「觀光客鏡頭下的原住民歌舞，總是整齊劃一、面帶標準笑容，卻彷彿失去了呼吸與靈魂……」</p>
+              </div>
+              <div>
+                <div class="card-effect">📍 歌謠與古調廣場｜主題：部落歌舞<br>🔒 需先移除當地「隔閡標記」方可翻面收錄</div>
+                <div class="flip-hint">👆 點擊翻面閱讀深層記憶</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <span class="card-tag tag-memory-back">VuVu 記憶卡｜背面：突破隔閡</span>
+                <div class="card-title">四十九個人的歌與舞</div>
+                <p class="card-quote">「在真正的部落裡，四十九個人就有四十九種生命韻律。歌聲不是為了表演，而是為了向祖靈證明我們依然活著。」</p>
+              </div>
+              <div>
+                <div class="card-effect">✨ <strong>收錄效果</strong>：書寫成篇時，此卡可視為任意主題的萬用記憶卡。</div>
+                <div class="flip-hint">👆 點擊翻回正面</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Memory Card 3 -->
+        <div class="flip-card" data-type="memory" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <span class="card-tag tag-memory">VuVu 記憶卡｜正面：隔閡狀態</span>
+                <div class="card-title">Mayasvi 的火光</div>
+                <p class="card-quote">「外來者只看見祭場上的莊嚴儀式，卻不明白族人在時代變遷中守住這把火有多麼艱難……」</p>
+              </div>
+              <div>
+                <div class="card-effect">📍 阿里山 Mayasvi 祭場｜主題：傳統祭儀<br>🔒 需先移除當地「隔閡標記」方可翻面收錄</div>
+                <div class="flip-hint">👆 點擊翻面閱讀深層記憶</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <span class="card-tag tag-memory-back">VuVu 記憶卡｜背面：突破隔閡</span>
+                <div class="card-title">Mayasvi 的火光</div>
+                <p class="card-quote">「當歌聲在山谷迴盪，祭儀不再只是課本裡的專有名詞，而是凝聚族群命脈、讓失散的孩子找到回家之路的微光。」</p>
+              </div>
+              <div>
+                <div class="card-effect">✨ <strong>收錄效果</strong>：將「時代遺忘軌」往回退 1 格。</div>
+                <div class="flip-hint">👆 點擊翻回正面</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Character Card 1 -->
+        <div class="flip-card" data-type="char">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <span class="card-tag tag-char">角色身分卡｜阿烏視角</span>
+                <div class="card-title">返鄉的女兒</div>
+                <p class="card-quote">在眷村長大、十八歲後重新踏上尋根之路的排灣混血青年。帶著筆記本與雙重文化的眼光，傾聽外婆與部落的聲音。</p>
+              </div>
+              <div class="card-effect">🌿 <strong>專屬技能【雙重凝視】</strong>：每回合一次，可免費移除所在部落的 1 個「隔閡標記」（不消耗行動點）。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Character Card 2 -->
+        <div class="flip-card" data-type="char">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <span class="card-tag tag-char">角色身分卡｜田野夥伴</span>
+                <div class="card-title">母語復振青年</div>
+                <p class="card-quote">深知語言斷層是文化消逝的開端，總是在部落長者身旁一字一句記下族語詞彙與古調的年輕記錄者。</p>
+              </div>
+              <div class="card-effect">🗣️ <strong>專屬技能【語音橋樑】</strong>：當同格有其他玩家時，雙方於該地採集記憶皆無視「語言隔閡」限制。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card 1 -->
+        <div class="flip-card" data-type="event">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <span class="card-tag tag-event">時代衝擊事件卡｜〈和平村抗爭水泥專業區〉</span>
+                <div class="card-title">水泥專業區的陰影</div>
+                <p class="card-quote">大型工業開發案進駐山林，炸山聲震碎了部落的寧靜，土地與傳統生活正面臨前所未有的生存威脅。</p>
+              </div>
+              <div class="card-effect">⚠️ <strong>立即效果</strong>：在「和平村」放置 2 個隔閡標記；若本回合無人前往聲援，時代遺忘軌前進 1 格。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RULES -->
+    <section id="tab-rules" class="section">
+      <h2 class="sec-title">📜 遊戲規則與回合流程</h2>
+      <p class="sec-sub">純合作機制設計：所有玩家共同對抗「時代遺忘」，無個人淘汰或分數掠奪，聚焦溝通、同理與文化保存。</p>
+
+      <div class="flow-steps">
+        <div class="step-card">
+          <div class="step-num">PHASE 01</div>
+          <h3>行動階段（3 點行動力）</h3>
+          <p>玩家可自由分配 3 點行動力，執行「移動（1點）」、「傾聽移除隔閡（1點）」、「採集 VuVu 記憶（1點）」或「書寫成篇（2點）」。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">PHASE 02</div>
+          <h3>故事朗讀階段</h3>
+          <p>當玩家翻開並收錄 VuVu 記憶卡時，須大聲朗讀卡面背後的口述歷史或原著摘句，讓文學文本自然融入桌遊對話。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">PHASE 03</div>
+          <h3>時代衝擊階段</h3>
+          <p>抽 1 張「時代衝擊事件卡」，依卡面在部落增加「隔閡標記」或推進「時代遺忘軌」，模擬現代化與同化的時間壓力。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">PHASE 04</div>
+          <h3>勝負檢核</h3>
+          <p>若已完成 5 篇不同主題之《田野記憶誌》則<strong>全體勝利</strong>；若遺忘軌抵達第 12 格，則記憶消逝、挑戰失敗。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>🎯 核心機制亮點：為什麼設計「隔閡標記」？</h3>
+          <ul>
+            <li>在利格拉樂‧阿烏的原著中，因眷村成長背景與國語政策造成的<strong>母語斷層</strong>，是她面對外婆（VuVu）時最真實的痛點。</li>
+            <li>遊戲中玩家剛抵達部落時，無法直接拿走故事（避免淺薄的觀光獵奇），必須先花費行動力「傾聽與陪伴」移除隔閡，才能翻開卡牌背面真正的部落心聲。</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>🏆 勝負與教學延伸</h3>
+          <ul>
+            <li><strong>勝利條件</strong>：在時代遺忘軌到達 12 格前，完成 5 篇記憶誌。</li>
+            <li><strong>失敗條件</strong>：時代遺忘軌到達 12 格，代表部落口述記憶在開發與遺忘中失落。</li>
+            <li><strong>課堂反思提問</strong>：遊戲結束後可引導學生討論「哪張事件卡最讓你感到無力？」並對照原著篇章深入閱讀。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PLAYABLE MINI-DEMO -->
+    <section id="tab-demo" class="section">
+      <h2 class="sec-title">🎮 線上迷你試玩（單人田野踏查版）</h2>
+      <p class="sec-sub">親自體驗核心循環！你扮演「返鄉的女兒」，每回合擁有 <strong>3 點行動力（AP）</strong>。在「時代遺忘軌」達到 12 之前，突破隔閡並收錄 <strong>5 篇《田野記憶誌》</strong>即可獲勝！</p>
+
+      <div class="demo-hud">
+        <div class="hud-box">
+          <div class="hud-label">剩餘行動力 (AP)</div>
+          <div class="hud-val" id="hud-ap">3 / 3</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">已完成《田野記憶誌》</div>
+          <div class="hud-val good" id="hud-mem">0 / 5</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">時代遺忘軌進度</div>
+          <div class="hud-val danger" id="hud-forget">1 / 12</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">目前回合</div>
+          <div class="hud-val" id="hud-turn">第 1 回合</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.2rem;">
+        <button class="action-btn primary" id="btn-end-turn" onclick="endTurn()">⏳ 結束本回合（觸發時代衝擊）</button>
+        <button class="action-btn" onclick="resetGame()">🔄 重新開始試玩</button>
+      </div>
+
+      <div class="nodes-grid" id="demo-nodes"></div>
+
+      <h3 style="color:var(--ochre); font-size:1rem; margin-bottom:0.5rem;">📓 田野踏查日誌（含原著記憶解鎖）</h3>
+      <div class="log-panel" id="demo-log"></div>
+    </section>
+  </main>
+
+  <footer>
+    《尋路‧紅嘴巴的 VuVu》文學轉譯創意計劃｜資管一 黃彥鈞 B15705061｜改編自利格拉樂‧阿烏《紅嘴巴的 VuVu》（晨星出版社，1997）
+  </footer>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function filterCards(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#card-gallery .flip-card').forEach(card => {
+        if (type === 'all' || card.dataset.type === type) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Mini Playable Demo Logic
+    const initialNodes = [
+      {
+        id: 0, name: '① 外婆的排灣石板屋', essay: '〈紅嘴巴的 VuVu〉', theme: '家族記憶',
+        fog: 1, collected: false,
+        story: '「那抹嚼食檳榔的鮮紅，是 VuVu 與山林土地緊密相連的溫柔印記。」'
+      },
+      {
+        id: 1, name: '② 澳花村海岸聚落', essay: '〈澳花記載〉', theme: '早期田野',
+        fog: 1, collected: false,
+        story: '「單槍匹馬走進澳花村的田野筆記，記下了課本裡從未提過的部落日常。」'
+      },
+      {
+        id: 2, name: '③ 阿里山 Mayasvi 祭場', essay: '〈來到 Mayasvi 的部落〉', theme: '傳統祭儀',
+        fog: 2, collected: false,
+        story: '「祭場的火光與古調，在時代變遷中為失散的族人照亮回家的路。」'
+      },
+      {
+        id: 3, name: '④ 和平村山林前線', essay: '〈和平村抗爭水泥專業區〉', theme: '土地抗爭',
+        fog: 2, collected: false,
+        story: '「面對水泥開發的轟鳴，族人以身體與歌聲守護世代相傳的山林家園。」'
+      },
+      {
+        id: 4, name: '⑤ 歌謠與古調廣場', essay: '〈四十九個人的歌與舞〉', theme: '部落歌舞',
+        fog: 1, collected: false,
+        story: '「四十九個人有四十九種生命韻律，歌聲不是觀光表演，而是活著的證明。」'
+      },
+      {
+        id: 5, name: '⑥ 霧中的遺忘祭場', essay: '〈被遺忘的祭場〉', theme: '文化省思',
+        fog: 2, collected: false,
+        story: '「在追尋現代文明的路上，我們是否正一步步為自己的文化舉行悼念？」'
+      }
+    ];
+
+    const eraEvents = [
+      { title: '水泥專業區開發案', msg: '開發陰影籠罩山林，隨機部落增加 1 個隔閡標記，遺忘軌 +1！', fogAdd: 1, forgetAdd: 1 },
+      { title: '國語政策的長遠影響', msg: '年輕一代逐漸聽不懂族語，隨機部落增加 1 個隔閡標記，遺忘軌 +1！', fogAdd: 1, forgetAdd: 1 },
+      { title: '青年外移都市潮', msg: '部落人口老化，口述歷史面臨失傳危機，遺忘軌 +2！', fogAdd: 0, forgetAdd: 2 },
+      { title: '媒體刻板印象報導', msg: '外界誤解加深了文化隔閡，隨機部落增加 1 個隔閡標記，遺忘軌 +1！', fogAdd: 1, forgetAdd: 1 }
+    ];
+
+    let state = {};
+
+    function resetGame() {
+      state = {
+        ap: 3,
+        turn: 1,
+        forget: 1,
+        pos: 0,
+        collectedCount: 0,
+        over: false,
+        nodes: JSON.parse(JSON.stringify(initialNodes)),
+        logs: ['🌿 你背起田野筆記本，回到了「① 外婆的排灣石板屋」。請善用每回合 3 點行動力，移除隔閡並收錄 5 篇部落記憶！']
+      };
+      renderDemo();
+    }
+
+    function addLog(html) {
+      state.logs.unshift(html);
+      renderDemo();
+    }
+
+    function moveTo(id) {
+      if (state.over || state.ap < 1 || state.pos === id) return;
+      state.ap -= 1;
+      state.pos = id;
+      addLog(`🚶 消耗 1 AP，移動至 <span class="hl">${state.nodes[id].name}</span>。`);
+    }
+
+    function listen(id) {
+      const node = state.nodes[id];
+      if (state.over || state.ap < 1 || state.pos !== id || node.fog <= 0) return;
+      state.ap -= 1;
+      node.fog -= 1;
+      addLog(`👂 在 <span class="hl">${node.name}</span> 與長輩分享檳榔、靜心傾聽，移除了 1 個隔閡標記！`);
+    }
+
+    function collect(id) {
+      const node = state.nodes[id];
+      if (state.over || state.ap < 1 || state.pos !== id || node.fog > 0 || node.collected) return;
+      state.ap -= 1;
+      node.collected = true;
+      state.collectedCount += 1;
+      addLog(`📖 成功收錄 <span class="hl">【${node.theme}】${node.essay}</span>！<br>💬 VuVu 記憶解鎖：${node.story}`);
+      if (state.collectedCount >= 5) {
+        state.over = true;
+        addLog(`🎉 <span class="hl">【勝利！】你成功在遺忘吞噬前完成了 5 篇《田野記憶誌》，紅嘴巴的 VuVu 與部落的聲音被永遠留存了下來！</span>`);
+      }
+      renderDemo();
+    }
+
+    function endTurn() {
+      if (state.over) return;
+      const ev = eraEvents[Math.floor(Math.random() * eraEvents.length)];
+      state.forget = Math.min(12, state.forget + ev.forgetAdd);
+
+      let fogTargetMsg = '';
+      if (ev.fogAdd > 0) {
+        const candidates = state.nodes.filter(n => !n.collected);
+        if (candidates.length > 0) {
+          const t = candidates[Math.floor(Math.random() * candidates.length)];
+          t.fog += ev.fogAdd;
+          fogTargetMsg = `（${t.name} 隔閡 +${ev.fogAdd}）`;
+        }
+      }
+
+      state.turn += 1;
+      state.ap = 3;
+      addLog(`⚠️ <span class="red">【時代衝擊：${ev.title}】</span>${ev.msg} ${fogTargetMsg}`);
+
+      if (state.forget >= 12) {
+        state.over = true;
+        addLog(`🌑 <span class="red">【挑戰失敗】時代遺忘軌抵達了第 12 格……部落的聲音在現代化浪潮中漸漸微弱。點擊「重新開始試玩」再次踏上尋根之路！</span>`);
+      }
+      renderDemo();
+    }
+
+    function renderDemo() {
+      document.getElementById('hud-ap').textContent = `${state.ap} / 3`;
+      document.getElementById('hud-mem').textContent = `${state.collectedCount} / 5`;
+      document.getElementById('hud-forget').textContent = `${state.forget} / 12`;
+      document.getElementById('hud-turn').textContent = `第 ${state.turn} 回合`;
+      document.getElementById('btn-end-turn').disabled = state.over;
+
+      const grid = document.getElementById('demo-nodes');
+      grid.innerHTML = state.nodes.map(n => {
+        const isHere = state.pos === n.id;
+        return `
+          <div class="node-card ${isHere ? 'current' : ''} ${n.collected ? 'cleared' : ''}">
+            <div class="node-header">
+              <span class="node-title">${n.name} ${isHere ? '📍' : ''}</span>
+              <span class="fog-badge ${n.collected ? 'clear' : (n.fog === 0 ? 'clear' : '')}">
+                ${n.collected ? '✅ 已收錄' : (n.fog === 0 ? '✨ 隔閡已除' : `🌫️ 隔閡 × ${n.fog}`)}
+              </span>
+            </div>
+            <div class="node-meta">${n.essay}｜主題：${n.theme}</div>
+            <div class="btn-row">
+              ${!isHere ? `<button class="action-btn" onclick="moveTo(${n.id})" ${state.over || state.ap < 1 ? 'disabled' : ''}>🚶 前往 (1 AP)</button>` : ''}
+              ${isHere && !n.collected && n.fog > 0 ? `<button class="action-btn" onclick="listen(${n.id})" ${state.over || state.ap < 1 ? 'disabled' : ''}>👂 傾聽除霧 (1 AP)</button>` : ''}
+              ${isHere && !n.collected && n.fog === 0 ? `<button class="action-btn primary" onclick="collect(${n.id})" ${state.over || state.ap < 1 ? 'disabled' : ''}>📖 收錄記憶 (1 AP)</button>` : ''}
+              ${n.collected ? `<span style="font-size:0.82rem; color:#7FD1A5;">已寫入《田野記憶誌》</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('demo-log').innerHTML = state.logs.map(l => `<div class="log-item">${l}</div>`).join('');
+    }
+
+    resetGame();
+  </script>
+</body>
+</html>
